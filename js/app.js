@@ -107,12 +107,16 @@ function render(c,W,H,opt){
   else if(f)G.drawMannequin(c,f);
   if(f&&!m.video&&opt.ui&&S.guides)G.drawGuideLines(c,f);
   if(f){const alpha=m.video&&!S.poseFailed?S.person.alpha:1;
-    if(alpha>.01)for(const L of S.layers){if(!L.visible){L._hit=null;continue;}L._hit=G.drawLayer(c,L,f,{selected:opt.ui&&L.id===S.sel&&!m.video,alpha});}
+    const tuckAt=tuckLine();
+    if(alpha>.01)for(const L of S.layers){if(!L.visible){L._hit=null;continue;}L._hit=G.drawLayer(c,L,f,{selected:opt.ui&&L.id===S.sel&&!m.video,alpha,tuckAt:isTucked(L)?tuckAt:null});}
     else S.layers.forEach(L=>L._hit=null);
     if(m.video&&alpha>.01&&!S.poseFailed)drawOcclusion(c,W,H,m,f);
     if(!m.video&&opt.ui&&S.guides)G.drawGuideLabels(c,f,W);}
   return f;}
 
+/* 上下身搭配：有下身時，可紮的上衣自動紮進下身腰頭 */
+function tuckLine(){const bs=S.layers.filter(l=>l.visible&&l.kind==='garment'&&G.G[l.type].cat==='bottom');return bs.length?Math.min(...bs.map(l=>G.G[l.type].topT))+.025:null;}
+function isTucked(L){if(L.kind!=='garment')return false;const d=G.G[L.type];if(d.cat!=='top')return false;const w=L.wear||'auto';return w==='tuck'||(w==='auto'&&!!d.tuck);}
 let cssW=0,cssH=0;
 function resize(){const b=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cssW=b.width;cssH=b.height;cv.width=Math.max(1,Math.round(b.width*d));cv.height=Math.max(1,Math.round(b.height*d));S.dirty=true;}
 {const ro=new ResizeObserver(resize);ro.observe($('stageWrap'));ro.observe(cv);}
@@ -203,6 +207,8 @@ function addLayer(kind,type,quiet){const def=kind==='garment'?G.G[type]:G.PR[typ
   const rank=x=>x.kind==='prop'?3:({full:0,bottom:1,top:2}[G.G[x.type].cat]??2),rk=rank(L);let at=S.layers.length;
   for(let i=0;i<S.layers.length;i++)if(rank(S.layers[i])>rk){at=i;break;}
   S.layers.splice(at,0,L);S.sel=L.id;S.part='all';renderLayers();syncSel();commit();S.dirty=true;
+  const hasB=S.layers.some(l=>l.kind==='garment'&&G.G[l.type].cat==='bottom'),hasT=S.layers.some(l=>l.kind==='garment'&&G.G[l.type].cat==='top');
+  if(!quiet&&!def.note&&kind==='garment'&&hasB&&hasT){setStatus('ok',`已穿上「${def.name}」。上下身搭配：可紮的上衣會自動紮進腰頭；按「✨ 一鍵協調配色」讓整套顏色更搭。`);return L;}
   if(!quiet)setStatus('ok',def.note?`已穿上「${def.name}」（${def.from}）：${def.note}`:`已穿上「${def.name}」。拖曳可調整位置，舞台下方按鈕可縮放、旋轉。`);
   return L;}
 function renderLayers(){const ul=$('layers');$('stageHint').classList.toggle('gone',S.layers.length>0);
@@ -223,6 +229,8 @@ function renderLayers(){const ul=$('layers');$('stageHint').classList.toggle('go
 /* 目前編輯部件的顏色與布料 */
 function partSrc(L){return S.part==='sleeve'&&hasSleeve(L)?L.sleeve:L;}
 function syncSel(){syncQuick();const L=selL();$('selCtl').classList.toggle('off',!L);$('selName').textContent=L?'已選取：'+L.name:'尚未選取圖層（點舞台上的衣服或列表）';
+  const ws=$('wear'),isTop=L&&L.kind==='garment'&&G.G[L.type].cat==='top';ws.hidden=!isTop;
+  if(isTop){const w=L.wear||'auto';ws.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.wear===w)));$('wearNote').textContent=w==='auto'?(G.G[L.type].tuck?'有下身時會紮進去':'這件會穿在外面'):'';}
   const ps=$('parts');ps.hidden=!hasSleeve(L);
   if(hasSleeve(L)){ps.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.part===S.part)));$('sleeveOn').checked=L.sleeve.visible!==false;}
   if(L){$('lyFit').value=L.fit||1;$('lyFit').disabled=L.kind!=='garment';$('lyScale').value=L.scale;$('lyRot').value=L.rot;$('lyOpacity').value=L.opacity;$('fabScale').value=L.fabScale;const src=partSrc(L);S.colors={...src.colors};if(L.kind==='garment')S.fabric=src.fabric;$('stageHint').classList.add('gone');}
@@ -235,6 +243,8 @@ bindRange('lyFit','fit');bindRange('lyScale','scale');bindRange('lyRot','rot');b
 $('lyCenter').addEventListener('click',()=>{const L=selL();if(!L)return;Object.assign(L,{dx:0,dy:0,scale:1,rot:0,fit:1});syncSel();commit();S.dirty=true;});
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(!b)return;S.part=b.dataset.part;syncSel();
   setStatus('',{all:'現在改色、換布會套用到整件衣服',body:'現在改色、換布只套用到衣身',sleeve:'現在改色、換布只套用到袖子：可以做拼接設計'}[S.part]);});
+$('wear').addEventListener('click',e=>{const b=e.target.closest('button[data-wear]'),L=selL();if(!b||!L)return;L.wear=b.dataset.wear;commit();syncSel();S.dirty=true;
+  setStatus('',{auto:'穿法：自動（襯衫、T 恤這類有下身時紮進去；外套穿在外面）',tuck:'穿法：紮進去，露出下身腰頭，上下比例更清楚',out:'穿法：放外面'}[L.wear]);});
 $('sleeveOn').addEventListener('change',e=>{const L=selL();if(!hasSleeve(L))return;L.sleeve.visible=e.target.checked;commit();renderLayers();S.dirty=true;});
 
 /* ---------- 快速調整列 ---------- */
@@ -245,6 +255,29 @@ $('quick').addEventListener('click',e=>{const b=e.target.closest('.qb');const L=
   else if(q==='front'){S.layers.splice(i,1);S.layers.push(L);}else if(q==='back'){S.layers.splice(i,1);S.layers.unshift(L);}
   else if(q==='del'){S.layers.splice(i,1);S.sel=null;}
   syncSel();commit();renderLayers();S.dirty=true;});
+
+/* ---------- 一鍵協調整套配色：同一組色盤，上淺下深、點綴色一致 ---------- */
+const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+const sat=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx?(mx-mn)/mx:0;};
+const dist=(x,y)=>{const p=parseInt(x.slice(1),16),q=parseInt(y.slice(1),16);return Math.hypot((p>>16)-(q>>16),(p>>8&255)-(q>>8&255),(p&255)-(q&255));};
+function harmonize(){if(!S.layers.length){setStatus('warn','先加入衣服，再按「一鍵協調配色」。');return;}
+  const ref=(selL()||S.layers.find(l=>l.kind==='garment')||S.layers[0]).colors.main;
+  let pal=PALETTES[0],best=1e9;for(const p of PALETTES)for(const c of p.c){const d=dist(c,ref);if(d<best){best=d;pal=p;}}
+  const hue=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let x=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(x*60+360)%360;};
+  const byL=[...pal.c].sort((x,y)=>lum(x)-lum(y)),darkest=byL[0];
+  /* 點綴色：在中間亮度的顏色裡，挑和最深色色相差最多、又夠鮮豔的（例：海軍藍配金色） */
+  const acc=byL.slice(1,-1).map(c=>{let dh=Math.abs(hue(c)-hue(darkest));dh=Math.min(dh,360-dh);return[c,(dh/180+.25)*sat(c)];}).sort((p,q)=>q[1]-p[1])[0][0];
+  const rest=byL.filter(c=>c!==acc),dark=rest[0],dark2=rest[1]||rest[0],light=rest[rest.length-1],mid=rest[Math.floor(rest.length/2)];
+  let nTop=0;
+  for(const L of S.layers){const cat=L.kind==='prop'?'prop':G.G[L.type].cat,outer=L.kind==='garment'&&G.G[L.type].outer;let c;
+    if(cat==='bottom')c={main:dark,sub:mid,accent:acc};
+    else if(cat==='full')c={main:mid,sub:light,accent:acc};
+    else if(cat==='top')c=outer?{main:dark2,sub:light,accent:acc}:{main:nTop++%2?mid:light,sub:dark,accent:acc};
+    else c={main:acc,sub:dark,accent:light};
+    L.colors={...c};if(L.sleeve)L.sleeve.colors={...c};}
+  commit();renderLayers();syncSel();S.dirty=true;
+  setStatus('ok',`已用「${pal.name}」協調整套：上身淺、下身深，點綴色統一，看起來更像一套。`);}
+document.querySelectorAll('.harmony').forEach(b=>b.addEventListener('click',harmonize));
 
 /* ---------- 色票、布料、款式 ---------- */
 function paintSlots(){document.querySelectorAll('.slot').forEach(b=>{b.querySelector('i').style.setProperty('--c',S.colors[b.dataset.slot]);b.setAttribute('aria-checked',String(b.dataset.slot===S.slot));});

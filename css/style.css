@@ -465,3 +465,6 @@ input,select,textarea,.sel select,.field select,.field input{font-size:16px}
   .stagewrap>.chip2d{left:calc(50cqw - min(100cqw,100cqh * var(--arn,.75)) / 2 + 12px);transform:none;top:calc(var(--ct) + 12px)}
 }
 @media (max-width:743px){.chip2d{top:auto;bottom:10px}}
+
+.btn.harmony{width:100%;margin-top:10px;background:linear-gradient(90deg,#FFE3DE,#FFF6C9,#D9F6F1)}
+.parts>span small{font-weight:700;color:var(--violet);margin-left:6px}

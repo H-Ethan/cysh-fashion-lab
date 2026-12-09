@@ -16,7 +16,7 @@
 <title>穿越布料｜全球服裝設計實驗室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&family=IBM+Plex+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261209-7">
+<link rel="stylesheet" href="css/style.css?v=20261209-8">
 </head>
 <body class="view-design" data-step="style">
 <div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span><span class="sw4"></span><span class="sw5"></span><svg class="thread" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-20 620 C 200 480 380 760 620 560 S 1000 380 1240 520"/><path d="M-20 180 C 240 80 420 320 680 200 S 1040 40 1240 160"/></svg></div>
@@ -25,7 +25,7 @@
 <header class="mast">
   <div class="brand">
     <span class="tape" aria-hidden="true">LAB · 115</span>
-    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-7</small>
+    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-8</small>
     <p class="slogan">把你的色彩觀點，穿上世界。</p>
   </div>
   <ol class="flowbar" aria-label="操作流程">
@@ -55,7 +55,8 @@
         <button type="button" role="tab" class="cat" data-cat="prop" aria-selected="false">配件道具</button>
       </div>
       <div class="grid3" id="garments" role="tabpanel"></div>
-      <p class="hint">點一下就穿上，可以疊好幾件；下半身會自動放在上衣下面。接著幫選取中的衣服選布、配色。</p>
+      <p class="hint">點一下就穿上，可以疊好幾件；下半身會自動放在上衣下面，襯衫、T 恤會自動紮進下身。</p>
+      <button class="btn harmony" type="button">✨ 一鍵協調配色</button>
       <button class="btn nextstep" type="button" data-next="fabric">下一步：選布 →</button>
     </section>
     <section class="panel" id="secFabric">
@@ -72,6 +73,7 @@
         <button type="button" class="slot" role="radio" data-slot="accent" aria-checked="false"><i></i>點綴</button>
       </div>
       <div id="palettes"></div>
+      <button class="btn harmony" type="button">✨ 一鍵協調整套配色（上淺下深）</button>
       <label class="custom">自訂顏色 <input type="color" id="customColor" value="#d4f23a"></label>
       <button class="btn nextstep" type="button" data-next="tryon">完成設計／真人試穿 →</button>
       <p class="hint" id="colorHint">顏色會套用到選取中的衣服；點舞台上別件衣服，就可以換那一件的顏色。</p>
@@ -171,6 +173,12 @@
       <ul class="layers" id="layers"></ul>
       <div class="selctl" id="selCtl">
         <p class="selname" id="selName">尚未選取圖層</p>
+        <div class="parts" id="wear" role="radiogroup" aria-label="上衣穿法" hidden>
+          <span>穿法 <small id="wearNote"></small></span>
+          <button type="button" data-wear="auto" aria-checked="true">自動</button>
+          <button type="button" data-wear="tuck" aria-checked="false">紮進去</button>
+          <button type="button" data-wear="out" aria-checked="false">放外面</button>
+        </div>
         <div class="parts" id="parts" role="radiogroup" aria-label="要編輯的部件" hidden>
           <span>編輯部件</span>
           <button type="button" data-part="all" aria-checked="true">整件</button>
@@ -243,10 +251,10 @@
 </dialog>
 <div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
 
-<script src="js/fabrics.js?v=20261209-7"></script>
-<script src="js/garments.js?v=20261209-7"></script>
-<script src="js/camera.js?v=20261209-7"></script>
-<script src="js/pose.js?v=20261209-7"></script>
-<script src="js/app.js?v=20261209-7"></script>
+<script src="js/fabrics.js?v=20261209-8"></script>
+<script src="js/garments.js?v=20261209-8"></script>
+<script src="js/camera.js?v=20261209-8"></script>
+<script src="js/pose.js?v=20261209-8"></script>
+<script src="js/app.js?v=20261209-8"></script>
 </body>
 </html>

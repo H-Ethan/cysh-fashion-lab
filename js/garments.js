@@ -54,10 +54,10 @@
   function button(ctx,q,r,c){ctx.setLineDash([]);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=r*.18;ctx.stroke();
     ctx.fillStyle='rgba(0,0,0,.45)';for(const[a,b]of[[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]]){ctx.beginPath();ctx.arc(q.x+a*r,q.y+b*r,r*.14,0,Math.PI*2);ctx.fill();}}
   /* 不透明底色＋柔和陰影：衣服不會和人台、背景混在一起 */
-  function solidBase(ctx,f,p,col){ctx.save();ctx.setLineDash([]);ctx.shadowColor='rgba(31,27,46,.38)';ctx.shadowBlur=Math.max(4,f.halfW*.16);ctx.shadowOffsetY=Math.max(2,f.halfW*.05);ctx.fillStyle=col;ctx.fill(p);ctx.restore();}
-  /* 深色輪廓線：外圈白邊＋內圈墨色，淺色衣服在淺色背景上也看得清楚 */
-  function contour(ctx,f,p){ctx.save();ctx.setLineDash([]);ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=Math.max(3,f.halfW*.055);ctx.stroke(p);
-    ctx.strokeStyle='#1F1B2E';ctx.lineWidth=Math.max(1.5,f.halfW*.028);ctx.stroke(p);ctx.restore();}
+  /* 不透明底色＋柔和陰影：衣服不會和人台、背景混在一起 */
+  function solidBase(ctx,f,p,col){ctx.save();ctx.setLineDash([]);ctx.shadowColor='rgba(31,27,46,.24)';ctx.shadowBlur=Math.max(3,f.halfW*.12);ctx.shadowOffsetY=Math.max(1,f.halfW*.035);ctx.fillStyle=col;ctx.fill(p);ctx.restore();}
+  /* 輪廓線用「衣服本身顏色的深色」，像布邊的陰影，不像貼紙的黑框 */
+  function contour(ctx,f,p,col){ctx.save();ctx.setLineDash([]);ctx.lineJoin='round';ctx.strokeStyle=F.rgba(F.shade(col||'#555555',-.5),.7);ctx.lineWidth=Math.max(1.1,f.halfW*.02);ctx.stroke(p);ctx.restore();}
   const W55='rgba(255,255,255,.55)',D25='rgba(0,0,0,.25)';
   const swap=c=>({main:c.sub,sub:c.main,accent:c.accent});
   const pat=(ctx,f,L0,c,fab)=>F.pattern(ctx,fab||L0.fabric,c,L0.fabScale,f.angle,f.halfW);
@@ -271,6 +271,11 @@
 
   };
 
+  /* 穿法：這些上衣和下身一起穿時，預設紮進去（惠皮爾在瓜地馬拉也常紮進長裙裡） */
+  for(const k of['tee','shirt','wrap','cami','offsh','huipil','crop'])G[k].tuck=true;
+  for(const k of['jacket','deco','cardigan','trench','vest','poncho','hoodie','dashiki'])G[k].outer=true;
+  for(const k in G)G[k].topT=Math.min(...G[k].outline.map(p=>p[1]));
+
   /* ===================== 配件 ===================== */
   const PR={
     hat:{name:'帽子',at:[0,-.6],tk:.5,draw(ctx,c){const p=new Path2D();p.ellipse(0,16,84,16,0,0,Math.PI*2);p.rect(-40,-34,80,50);return{p,paint(){ctx.setLineDash([]);
@@ -330,8 +335,8 @@
     if(sl.stripes){for(let i=0;i<4;i++){const k=sl.len*(.55+i*.09),q=armAt(r.ch,k),d=armDir(r.ch,k),n={x:-d.y,y:d.x},w=sl.w1*f.halfW*1.6;ctx.strokeStyle=[c.accent,'#FF6B5B','#19C3B1','#FFC93C'][i];ctx.lineWidth=f.halfW*.06;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(q.x+n.x*w,q.y+n.y*w);ctx.lineTo(q.x-n.x*w,q.y-n.y*w);ctx.stroke();}}
     if(sl.shape==='puff'){ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=f.halfW*.016;ctx.setLineDash([]);for(const k of[-.5,0,.5]){const q0=armAt(r.ch,0),d0=armDir(r.ch,0),n0={x:-d0.y,y:d0.x},w0=sl.w0*f.halfW;ctx.beginPath();ctx.moveTo(q0.x+n0.x*w0*k,q0.y+n0.y*w0*k);ctx.lineTo((e1.x+e2.x)/2+(e1.x-e2.x)/2*k,(e1.y+e2.y)/2+(e1.y-e2.y)/2*k);ctx.stroke();}}
     stitch(ctx,f,sl.raw?'rgba(255,255,255,.8)':W55);ctx.beginPath();const m1=lerp(e1,e2,.08),m2=lerp(e1,e2,.92),d=armDir(r.ch,sl.len);ctx.moveTo(m1.x-d.x*f.halfW*.07,m1.y-d.y*f.halfW*.07);ctx.lineTo(m2.x-d.x*f.halfW*.07,m2.y-d.y*f.halfW*.07);ctx.stroke();
-    ctx.setLineDash([f.halfW*.05,f.halfW*.04]);ctx.strokeStyle=F.rgba(c.accent,.9);ctx.lineWidth=f.halfW*.045;ctx.stroke(p);ctx.restore();
-    contour(ctx,f,p);return p;}
+    ctx.setLineDash([f.halfW*.045,f.halfW*.045]);ctx.strokeStyle=F.rgba(c.accent,.55);ctx.lineWidth=f.halfW*.03;ctx.stroke(p);ctx.restore();
+    contour(ctx,f,p,c.main);return p;}
 
   /* 依圖層與錨點畫出一件服裝或配件；回傳 hit test 用的路徑與矩陣 */
   /* 版型：修身（<1）／寬鬆（>1）只改變衣服的寬度，不改長度 */
@@ -345,13 +350,18 @@
     ctx.save();ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);ctx.globalAlpha=L0.opacity*(opt.alpha??1);
     let path;const extra=[];
     if(isG){path=smoothPath(def.outline.map(([u,t])=>f.P(u,t)));
+      const tk=def.cat==='top'&&opt.tuckAt!=null?opt.tuckAt:null;ctx.save();
+      /* 紮進去：上衣只畫到下身的腰頭，腰線微微蓬起 */
+      if(tk!=null)ctx.clip(smoothPath([[-3.5,-2],[3.5,-2],[3.5,tk],[1.6,tk+.015],[.8,tk+.03],[0,tk+.035],[-.8,tk+.03],[-1.6,tk+.015],[-3.5,tk]].map(([u,t])=>f.P(u,t))));
       if(def.under)def.under(ctx,f,c,L0);
       solidBase(ctx,f,path,c.main);
       ctx.fillStyle=pat(ctx,f,L0,c);ctx.fill(path);
       ctx.save();ctx.clip(path);const g=ctx.createLinearGradient(f.LS.x,0,f.RS.x,0);g.addColorStop(0,'rgba(0,0,0,.22)');g.addColorStop(.45,'rgba(255,255,255,.06)');g.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=g;ctx.fill(path);
-      def.detail(ctx,f,c,L0);ctx.setLineDash([f.halfW*.05,f.halfW*.04]);ctx.strokeStyle=F.rgba(c.accent,.9);ctx.lineWidth=f.halfW*.05;ctx.stroke(path);ctx.restore();
-      contour(ctx,f,path);
-      if(def.over)def.over(ctx,f,c,L0);ctx.setLineDash([]);
+      def.detail(ctx,f,c,L0);ctx.setLineDash([f.halfW*.045,f.halfW*.045]);ctx.strokeStyle=F.rgba(c.accent,.55);ctx.lineWidth=f.halfW*.03;ctx.stroke(path);
+      if(tk!=null){ctx.setLineDash([]);ctx.strokeStyle='rgba(0,0,0,.16)';ctx.lineWidth=f.halfW*.016;for(const u of[-.7,-.35,0,.35,.7]){const a=f.P(u-.06,tk-.1),b=f.P(u,tk-.01),d=f.P(u+.06,tk-.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(b.x,b.y+f.halfW*.03,d.x,d.y);ctx.stroke();}}
+      ctx.restore();
+      contour(ctx,f,path,c.main);
+      if(def.over)def.over(ctx,f,c,L0);ctx.setLineDash([]);ctx.restore();
       if(def.sleeve&&(!L0.sleeve||L0.sleeve.visible!==false)){for(const s of[-1,1])extra.push(drawSleeve(ctx,f,L0,def,s));}}
     else{const r=def.draw(ctx,c,f);path=r.p;r.paint();ctx.setLineDash([]);}
     ctx.restore();
