@@ -16,22 +16,22 @@
 <title>穿越布料｜全球服裝設計實驗室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&family=IBM+Plex+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261209-5">
+<link rel="stylesheet" href="css/style.css?v=20261209-6">
 </head>
-<body class="view-design" data-step="color">
+<body class="view-design" data-step="style">
 <div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span><span class="sw4"></span><span class="sw5"></span><svg class="thread" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-20 620 C 200 480 380 760 620 560 S 1000 380 1240 520"/><path d="M-20 180 C 240 80 420 320 680 200 S 1040 40 1240 160"/></svg></div>
 <a class="skip" href="#stageWrap">跳到預覽舞台</a>
 
 <header class="mast">
   <div class="brand">
     <span class="tape" aria-hidden="true">LAB · 115</span>
-    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-5</small>
+    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-6</small>
     <p class="slogan">把你的色彩觀點，穿上世界。</p>
   </div>
   <ol class="flowbar" aria-label="操作流程">
-    <li><a href="#secColor" data-go="design" data-step="color"><b>1</b>配色</a></li>
+    <li><a href="#secStyle" data-go="design" data-step="style"><b>1</b>搭造型</a></li>
     <li><a href="#secFabric" data-go="design" data-step="fabric"><b>2</b>選布</a></li>
-    <li><a href="#secStyle" data-go="design" data-step="style"><b>3</b>搭造型</a></li>
+    <li><a href="#secColor" data-go="design" data-step="color"><b>3</b>配色</a></li>
     <li><a href="#stageWrap" data-go="tryon"><b>4</b>真人預覽</a></li>
     <li><a href="#secShare" data-go="design"><b>5</b>分享</a></li>
   </ol>
@@ -42,32 +42,12 @@
   <!-- 左：設計工具（虛擬人台模式） -->
   <aside class="tools only-design" aria-label="設計工具">
     <div class="ttabs" role="tablist" aria-label="設計步驟">
-      <button type="button" role="tab" data-step="color" aria-selected="true"><b>1</b>配色</button>
+      <button type="button" role="tab" data-step="style" aria-selected="true"><b>1</b>搭造型</button>
       <button type="button" role="tab" data-step="fabric" aria-selected="false"><b>2</b>選布</button>
-      <button type="button" role="tab" data-step="style" aria-selected="false"><b>3</b>搭造型</button>
+      <button type="button" role="tab" data-step="color" aria-selected="false"><b>3</b>配色</button>
     </div>
-    <section class="panel" id="secColor">
-      <h2><b>1</b>配色 <em>Palette</em></h2>
-      <div class="slots" role="radiogroup" aria-label="要上色的位置">
-        <button type="button" class="slot" role="radio" data-slot="main" aria-checked="true"><i></i>主色</button>
-        <button type="button" class="slot" role="radio" data-slot="sub" aria-checked="false"><i></i>輔色</button>
-        <button type="button" class="slot" role="radio" data-slot="accent" aria-checked="false"><i></i>點綴</button>
-      </div>
-      <div id="palettes"></div>
-      <label class="custom">自訂顏色 <input type="color" id="customColor" value="#d4f23a"></label>
-      <button class="btn nextstep" type="button" data-next="fabric">下一步：選布 →</button>
-      <p class="hint" id="colorHint">選好顏色後，新加入的衣服會用這組顏色；點選舞台上的衣服再點色票，就只改那一件。</p>
-    </section>
-
-    <section class="panel" id="secFabric">
-      <h2><b>2</b>選布 <em>Fabric</em></h2>
-      <div class="grid3" id="fabrics"></div>
-      <label class="range">紋理尺度 <input type="range" id="fabScale" min="0.5" max="2.5" step="0.1" value="1"><output id="fabScaleOut">1.0×</output></label>
-      <button class="btn nextstep" type="button" data-next="style">下一步：搭造型 →</button>
-    </section>
-
     <section class="panel" id="secStyle">
-      <h2><b>3</b>搭造型 <em>Silhouette</em></h2>
+      <h2><b>1</b>搭造型 <em>Silhouette</em></h2>
       <div class="cats" role="tablist" aria-label="款式分類">
         <button type="button" role="tab" class="cat" data-cat="top" aria-selected="true">上半身</button>
         <button type="button" role="tab" class="cat" data-cat="bottom" aria-selected="false">下半身</button>
@@ -75,9 +55,29 @@
         <button type="button" role="tab" class="cat" data-cat="prop" aria-selected="false">配件道具</button>
       </div>
       <div class="grid3" id="garments" role="tabpanel"></div>
-      <p class="hint">點一下就穿上，可以疊好幾件；下半身會自動放在上衣下面。</p>
-      <button class="btn nextstep" type="button" data-next="tryon">完成設計／真人試穿 →</button>
+      <p class="hint">點一下就穿上，可以疊好幾件；下半身會自動放在上衣下面。接著幫選取中的衣服選布、配色。</p>
+      <button class="btn nextstep" type="button" data-next="fabric">下一步：選布 →</button>
     </section>
+    <section class="panel" id="secFabric">
+      <h2><b>2</b>選布 <em>Fabric</em></h2>
+      <div class="grid3" id="fabrics"></div>
+      <label class="range">紋理尺度 <input type="range" id="fabScale" min="0.5" max="2.5" step="0.1" value="1"><output id="fabScaleOut">1.0×</output></label>
+      <button class="btn nextstep" type="button" data-next="color">下一步：配色 →</button>
+    </section>
+    <section class="panel" id="secColor">
+      <h2><b>3</b>配色 <em>Palette</em></h2>
+      <div class="slots" role="radiogroup" aria-label="要上色的位置">
+        <button type="button" class="slot" role="radio" data-slot="main" aria-checked="true"><i></i>主色</button>
+        <button type="button" class="slot" role="radio" data-slot="sub" aria-checked="false"><i></i>輔色</button>
+        <button type="button" class="slot" role="radio" data-slot="accent" aria-checked="false"><i></i>點綴</button>
+      </div>
+      <div id="palettes"></div>
+      <label class="custom">自訂顏色 <input type="color" id="customColor" value="#d4f23a"></label>
+      <button class="btn nextstep" type="button" data-next="tryon">完成設計／真人試穿 →</button>
+      <p class="hint" id="colorHint">顏色會套用到選取中的衣服；點舞台上別件衣服，就可以換那一件的顏色。</p>
+    </section>
+
+
   </aside>
 
   <!-- 左：真人試穿工具 -->
@@ -241,10 +241,10 @@
 </dialog>
 <div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
 
-<script src="js/fabrics.js?v=20261209-5"></script>
-<script src="js/garments.js?v=20261209-5"></script>
-<script src="js/camera.js?v=20261209-5"></script>
-<script src="js/pose.js?v=20261209-5"></script>
-<script src="js/app.js?v=20261209-5"></script>
+<script src="js/fabrics.js?v=20261209-6"></script>
+<script src="js/garments.js?v=20261209-6"></script>
+<script src="js/camera.js?v=20261209-6"></script>
+<script src="js/pose.js?v=20261209-6"></script>
+<script src="js/app.js?v=20261209-6"></script>
 </body>
 </html>

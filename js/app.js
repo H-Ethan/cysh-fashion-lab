@@ -272,7 +272,7 @@ function setView(v){if(v===S.view)return;S.view=v;document.body.classList.toggle
   if(v==='design'){if(window.Camera.isOn())stopCam(true);S.sel=S.sel;setStatus('','虛擬人台設計中：設計全程不使用鏡頭');}
   else{S.sel=null;renderLayers();syncSel();$('intro').hidden=false;setStatus('','完成設計！準備真人試穿：鏡頭要等你按「開始試穿」才會開啟');}
   setAspect();S.dirty=true;window.scrollTo({top:0,behavior:'smooth'});}
-$('btnToTryon').addEventListener('click',()=>{if(!S.layers.some(l=>l.visible)){setStatus('warn','先在虛擬人台上加入至少一件衣服，再去真人試穿。');return;}setView('tryon');});
+$('btnToTryon').addEventListener('click',()=>{if(!S.layers.some(l=>l.visible)){setStep('style');setStatus('warn','先在「1 搭造型」加入至少一件衣服，再去真人試穿。');return;}setView('tryon');});
 $('btnBack').addEventListener('click',()=>setView('design'));
 $('btnLater').addEventListener('click',()=>setView('design'));
 $('btnToShare').addEventListener('click',()=>{setView('design');setTimeout(()=>$('secShare').scrollIntoView({behavior:'smooth',block:'start'}),250);});
@@ -376,10 +376,10 @@ $('btnNext').addEventListener('click',()=>{
   ['fTitle','fIdea','fFabricWhy','fSource','fCulture','fChoice'].forEach(id=>$(id).value='');$('fOrigin').value='';document.querySelectorAll('input[name=eco]').forEach(i=>i.checked=false);
   cardBg=cardDesign=designOnly=null;$('cardImg').removeAttribute('src');$('printImg').removeAttribute('src');if($('doneDlg').open)$('doneDlg').close();
   S.tadj={s:1,x:0,y:0};$('tSize').value=1;$('tY').value=0;$('tX').value=0;S.body='std';$('bodySelect').value='std';
-  hist.u.length=0;hist.r.length=0;setStep('color');defaultDesign();commit();S.issue=0;paintIssue();$('stageHint').classList.remove('gone');
+  hist.u.length=0;hist.r.length=0;setStep('style');defaultDesign();commit();S.issue=0;paintIssue();$('stageHint').classList.remove('gone');
   window.scrollTo({top:0,behavior:'smooth'});setStatus('','已為下一位參觀者重設：上一位的文字與作品圖都已清除，鏡頭已關閉');});
 
 /* ---------- 啟動（不碰鏡頭） ---------- */
-defaultDesign();commit();paintIssue();paintGrid();outs();setAspect();setStep('color');
-setStatus('','虛擬人台設計中：先選配色、布料，再搭造型。設計全程不使用鏡頭。');
+defaultDesign();commit();paintIssue();paintGrid();outs();setAspect();setStep('style');
+setStatus('','虛擬人台設計中：先搭造型，再選布、配色。設計全程不使用鏡頭。');
 })();

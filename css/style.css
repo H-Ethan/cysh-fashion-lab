@@ -49,7 +49,7 @@ em{font:italic 700 13px 'Playfair Display',serif;color:var(--mute);letter-spacin
 .slogan{margin:4px 0 0;font:italic 700 clamp(16px,1.6vw,20px) 'Playfair Display','Noto Sans TC',serif;color:#E0483A}
 .flowbar{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .flowbar a{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);background:#fff;text-decoration:none;font-weight:900;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-.flowbar li:nth-child(1) a b{background:var(--coral)}.flowbar li:nth-child(2) a b{background:var(--sun)}.flowbar li:nth-child(3) a b{background:var(--teal)}.flowbar li:nth-child(4) a b{background:var(--violet);color:#fff}
+.flowbar li:nth-child(1) a b{background:var(--coral)}.flowbar li:nth-child(2) a b{background:var(--teal)}.flowbar li:nth-child(3) a b{background:var(--sun)}.flowbar li:nth-child(4) a b{background:var(--violet);color:#fff}
 .flowbar a b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font:700 13px 'IBM Plex Mono',monospace}
 .flowbar a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
 
