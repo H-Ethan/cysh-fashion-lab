@@ -16,7 +16,7 @@
 <title>穿越布料｜全球服裝設計實驗室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&family=IBM+Plex+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261209-6">
+<link rel="stylesheet" href="css/style.css?v=20261209-7">
 </head>
 <body class="view-design" data-step="style">
 <div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span><span class="sw4"></span><span class="sw5"></span><svg class="thread" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-20 620 C 200 480 380 760 620 560 S 1000 380 1240 520"/><path d="M-20 180 C 240 80 420 320 680 200 S 1040 40 1240 160"/></svg></div>
@@ -25,7 +25,7 @@
 <header class="mast">
   <div class="brand">
     <span class="tape" aria-hidden="true">LAB · 115</span>
-    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-6</small>
+    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-7</small>
     <p class="slogan">把你的色彩觀點，穿上世界。</p>
   </div>
   <ol class="flowbar" aria-label="操作流程">
@@ -88,9 +88,10 @@
       <button class="btn big cam" id="btnCam" type="button">開啟真人鏡頭</button>
       <label class="sel wide">鏡頭 <select id="camSelect" aria-label="選擇鏡頭" disabled><option>尚未開啟鏡頭</option></select></label>
       <label class="chk"><input type="checkbox" id="mirror" checked> 鏡像（像照鏡子）</label>
+      <label class="chk"><input type="checkbox" id="autoFit" checked> 自動偵測體型（依肩、腰、臀調整衣服大小）</label>
       <fieldset class="qmode"><legend>效能模式</legend>
-        <label><input type="radio" name="qmode" value="fast" checked> <b>流暢優先</b><small>Lite 模型・不做人物分割</small></label>
-        <label><input type="radio" name="qmode" value="quality"> <b>畫質優先</b><small>Full 模型＋人物分割（手可以擋在衣服前）</small></label>
+        <label><input type="radio" name="qmode" value="fast" checked> <b>流暢優先</b><small>Lite 模型・體型偵測（手臂不會擋在衣服前）</small></label>
+        <label><input type="radio" name="qmode" value="quality"> <b>畫質優先</b><small>Full 模型・體型偵測＋手可以擋在衣服前</small></label>
       </fieldset>
     </section>
     <section class="panel">
@@ -108,7 +109,7 @@
     <div class="stagebar only-design">
       <label class="sel">虛擬人台
         <select id="bodySelect" aria-label="虛擬人台體型">
-          <option value="std">標準</option><option value="slim">纖細</option><option value="broad">寬肩</option><option value="photo">實拍人台照片（正面）</option>
+          <option value="std">標準</option><option value="slim">纖細</option><option value="broad">寬肩</option><option value="curvy">曲線（沙漏）</option><option value="straight">直筒</option><option value="petite">嬌小</option><option value="photo">實拍人台照片（正面）</option>
         </select>
       </label>
       <label class="chk pill"><input type="checkbox" id="showGuides" checked> 定位參考線</label>
@@ -177,6 +178,7 @@
           <button type="button" data-part="sleeve" aria-checked="false">袖子</button>
           <label class="chk"><input type="checkbox" id="sleeveOn" checked> 顯示袖子</label>
         </div>
+        <label class="range">版型 <input type="range" id="lyFit" min="0.86" max="1.2" step="0.02" value="1"><output id="lyFitOut">合身</output></label>
         <label class="range">縮放 <input type="range" id="lyScale" min="0.5" max="1.8" step="0.02" value="1"><output id="lyScaleOut">100%</output></label>
         <label class="range">旋轉 <input type="range" id="lyRot" min="-45" max="45" step="1" value="0"><output id="lyRotOut">0°</output></label>
         <label class="range">透明度 <input type="range" id="lyOpacity" min="0.2" max="1" step="0.05" value="1"><output id="lyOpacityOut">100%</output></label>
@@ -241,10 +243,10 @@
 </dialog>
 <div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
 
-<script src="js/fabrics.js?v=20261209-6"></script>
-<script src="js/garments.js?v=20261209-6"></script>
-<script src="js/camera.js?v=20261209-6"></script>
-<script src="js/pose.js?v=20261209-6"></script>
-<script src="js/app.js?v=20261209-6"></script>
+<script src="js/fabrics.js?v=20261209-7"></script>
+<script src="js/garments.js?v=20261209-7"></script>
+<script src="js/camera.js?v=20261209-7"></script>
+<script src="js/pose.js?v=20261209-7"></script>
+<script src="js/app.js?v=20261209-7"></script>
 </body>
 </html>

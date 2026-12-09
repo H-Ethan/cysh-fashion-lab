@@ -459,3 +459,9 @@ input,select,textarea,.sel select,.field select,.field input{font-size:16px}
   body[data-step=style] #secColor,body[data-step=style] #secFabric{display:none}
 }
 @media (max-width:743px){.stagehint{top:44px}}
+/* 「正面設計預覽」標籤移到舞台左上角，不擋住人台頭部（帽子、眼鏡） */
+.chip2d{right:auto;left:10px;top:10px;font-size:11px}
+@media (min-width:744px){
+  .stagewrap>.chip2d{left:calc(50cqw - min(100cqw,100cqh * var(--arn,.75)) / 2 + 12px);transform:none;top:calc(var(--ct) + 12px)}
+}
+@media (max-width:743px){.chip2d{top:auto;bottom:10px}}

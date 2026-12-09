@@ -18,8 +18,9 @@ const PALETTES=[
 ];
 /* 虛擬人台：畫在 600×800 的虛擬畫布上（像素座標），三種體型共用同一個身體座標系統 */
 const VB={w:600,h:800};
-function body(sw,ww,hw){return{LS:[300-sw,150],RS:[300+sw,150],LW:[300-ww,238],RW:[300+ww,238],LH:[300-hw,320],RH:[300+hw,320],below:160};}
-const BODIES={std:body(70,48,64),slim:body(62,40,58),broad:body(84,52,64)};
+function body(sw,ww,hw,k){k=k||1;const y=v=>150+(v-150)*k;return{LS:[300-sw,150],RS:[300+sw,150],LW:[300-ww,y(238)],RW:[300+ww,y(238)],LH:[300-hw,y(320)],RH:[300+hw,y(320)],below:160*k};}
+/* 體型：肩、腰、臀半寬（像素）；嬌小把身長縮短 */
+const BODIES={std:body(70,48,64),slim:body(62,40,58),broad:body(84,52,64),curvy:body(66,40,74),straight:body(66,56,62),petite:body(62,44,58,.86)};
 const PHOTO={src:'assets/mannequin/photo-front.webp',w:900,h:1199,an:{LS:[.318,.2485],RS:[.6044,.2485],LW:[.3622,.4178],RW:[.54,.4178],LH:[.3233,.5822],RH:[.56,.5822]},belowK:.62};
 const ISSUES=[
   {q:'Q1 色彩從哪裡來？',h:'顏色背後有地方與文化',p:'染料可能來自植物、礦物或化學合成。借用某個文化的圖紋或配色前，先了解它的意義與出處。',a:'在作品卡寫下你的「靈感來源」'},
@@ -32,7 +33,7 @@ const ISSUES=[
 const S={view:'design',slot:'main',colors:{main:'#328CC1',sub:'#F3E9D2',accent:'#D9B44A'},fabric:'woven',layers:[],sel:null,part:'all',
   body:'std',guides:true,cat:'top',issue:0,dirty:true,
   mirror:true,q:'fast',tadj:{s:1,x:0,y:0},
-  person:{raw:null,seen:0,alpha:0,state:'',side:false},mask:null,poseFailed:false,poseLoading:false,
+  person:{raw:null,seen:0,alpha:0,state:'',side:false},mask:null,autoFit:true,shape:null,lastMeasure:0,poseFailed:false,poseLoading:false,
   lastInf:0,lastVT:-1,infMs:0,fps:0,lastFrame:0,hudT:0};
 let uid=1;
 const video=$('video'),cv=$('stage'),ctx=cv.getContext('2d');
@@ -62,8 +63,13 @@ function personAnchors(W,H,m){const R=S.person.raw;if(!R)return null;const r=fit
   const [A,B]=a.s.x<=b.s.x?[a,b]:[b,a];const h1=T(R.h23),h2=T(R.h24),[HA,HB]=h1.x<=h2.x?[h1,h2]:[h2,h1];
   const mix=(p,q,k)=>({x:p.x+(q.x-p.x)*k,y:p.y+(q.y-p.y)*k});
   const grow=(p,q,k)=>{const c=mix(p,q,.5);return[mix(c,p,k),mix(c,q,k)];};
-  const [LS,RS]=grow(A.s,B.s,1.06),[LH,RH]=grow(HA,HB,1.28);
-  const [LW,RW]=grow(mix(LS,LH,.55),mix(RS,RH,.55),.86);
+  let [LS,RS]=grow(A.s,B.s,1.06),[LH,RH]=grow(HA,HB,1.28);
+  let [LW,RW]=grow(mix(LS,LH,.55),mix(RS,RH,.55),.86);
+  /* 自動體型：用量到的肩、腰、臀寬（相對肩關節半寬）重新設定衣服的寬度 */
+  const sh=S.shape;if(S.autoFit&&sh&&sh.nS>=3){const jh=Math.hypot(B.s.x-A.s.x,B.s.y-A.s.y)/2,ax={x:(B.s.x-A.s.x)/(2*jh||1),y:(B.s.y-A.s.y)/(2*jh||1)};
+    const at=(c,k)=>[{x:c.x-ax.x*jh*k,y:c.y-ax.y*jh*k},{x:c.x+ax.x*jh*k,y:c.y+ax.y*jh*k}];
+    const sc=mix(A.s,B.s,.5),hc=mix(HA,HB,.5);[LS,RS]=at(sc,sh.kS);
+    if(sh.nW>=3)[LW,RW]=at(mix(sc,hc,.55),sh.kW);if(sh.nH>=3)[LH,RH]=at(hc,sh.kH);}
   const o={LS,RS,LW,RW,LH,RH,arms:{}};
   const chain=(X,S0)=>X.e?[S0,X.e,X.w||{x:X.e.x+(X.e.x-S0.x)*.9,y:X.e.y+(X.e.y-S0.y)*.9}]:null;
   const cl=chain(A,LS),cr=chain(B,RS);if(cl)o.arms.L=cl;if(cr)o.arms.R=cr;
@@ -127,14 +133,46 @@ function tick(now){
 requestAnimationFrame(tick);
 function hud(){const el=$('hud');if(!tryCam()){el.textContent='鏡頭未開啟';return;}
   const mdl=S.poseFailed?'手動對位（AI 未載入）':window.Pose.ready()?(window.Pose.config().startsWith('full')?'Full＋分割':'Lite')+'・'+window.Pose.delegate():'模型載入中';
-  el.textContent=`${mdl}｜畫面 ${Math.round(S.fps)} fps｜推論 ${S.infMs?S.infMs.toFixed(0)+' ms':'—'}｜${video.videoWidth}×${video.videoHeight}`;}
+  const st=S.autoFit&&S.shape&&S.shape.nS>=3?'｜體型 '+shapeText():S.autoFit?'｜體型偵測中':'';
+  el.textContent=`${mdl}｜${Math.round(S.fps)} fps｜推論 ${S.infMs?S.infMs.toFixed(0)+' ms':'—'}${st}`;}
 
 /* ---------- 真人姿勢 ---------- */
 function inferStep(){const vw=video.videoWidth,vh=video.videoHeight;const k=Math.min(1,640/vw);
   if(infCv.width!==Math.round(vw*k)){infCv.width=Math.round(vw*k);infCv.height=Math.round(vh*k);}
   infCv.getContext('2d').drawImage(video,0,0,infCv.width,infCv.height);
-  const t0=performance.now();const r=window.Pose.detect(infCv,S.q==='quality');S.infMs=S.infMs?S.infMs*.85+(performance.now()-t0)*.15:performance.now()-t0;
-  if(!r)return;if(r.mask)setMask(r.mask);personUpdate(r.lm);}
+  const now=performance.now(),meas=S.autoFit&&now-S.lastMeasure>350;const t0=now;const r=window.Pose.detect(infCv,S.q==='quality'||meas);S.infMs=S.infMs?S.infMs*.85+(performance.now()-t0)*.15:performance.now()-t0;
+  if(!r)return;if(r.mask&&S.q==='quality')setMask(r.mask);personUpdate(r.lm);
+  if(r.mask&&meas&&r.lm&&S.person.state==='ok'){S.lastMeasure=now;measureBody(r.mask,r.lm);}}
+/* ---------- 體型偵測：在人物分割遮罩上量肩、腰、臀的寬度 ---------- */
+function measureBody(mk,L){const w=mk.w,h=mk.h,d=mk.data,a=L[11],b=L[12],c=L[23],e=L[24];
+  if(Math.abs(a.y-b.y)>Math.abs(a.x-b.x)*.22)return;               // 身體太歪就不量
+  const jh=Math.abs(a.x-b.x)/2;if(jh*w<10)return;                     // 人太小
+  const sc={x:(a.x+b.x)/2,y:(a.y+b.y)/2},hc={x:(c.x+e.x)/2,y:(c.y+e.y)/2};
+  const vis=i=>L[i]&&(L[i].visibility??1)>.5;
+  /* 兩條手臂（肩→肘→腕），用來排除「手臂貼著身體」被算成腰或臀 */
+  const chain=(s,el,wr)=>vis(el)?[L[s],L[el],vis(wr)?L[wr]:L[el]]:null;
+  const arms=[chain(11,13,15),chain(12,14,16)].filter(Boolean);
+  const armDx=(y,side)=>{let best=null;for(const ch of arms){const sx=ch[0].x-sc.x;if(Math.sign(sx)!==side)continue;
+    for(let i=0;i<2;i++){const p=ch[i],q=ch[i+1];if((y-p.y)*(y-q.y)<=0&&p.y!==q.y){const x=p.x+(q.x-p.x)*(y-p.y)/(q.y-p.y);best=Math.abs(x-sc.x);}}}return best;};
+  const row=(t,maxK,checkArms)=>{const cx=sc.x+(hc.x-sc.x)*t,cy=sc.y+(hc.y-sc.y)*t,y=Math.round(cy*h),x0=Math.round(cx*w);
+    if(y<0||y>=h||x0<0||x0>=w||d[y*w+x0]<.5)return null;const lim=Math.round(jh*maxK*w);let l=null,r=null;
+    for(let k=1;k<=lim;k++){if(l===null&&(x0-k<0||d[y*w+x0-k]<.5))l=k;if(r===null&&(x0+k>=w||d[y*w+x0+k]<.5))r=k;if(l!==null&&r!==null)break;}
+    if(l===null||r===null)return null;
+    if(checkArms){for(const[side,k]of[[-1,l],[1,r]]){const ad=armDx(cy,side);if(ad!=null&&k/w>=ad-.35*jh)return null;}}
+    return(l+r)/2/w;};
+  const med=(t,k,ck)=>{const v=[row(t-.03,k,ck),row(t,k,ck),row(t+.03,k,ck)].filter(x=>x!=null).sort((p,q)=>p-q);return v.length>=2?v[Math.floor(v.length/2)]:null;};
+  const s=med(.06,1.8,false);if(!s||s<jh*.95||s>jh*1.75)return;
+  const wa=med(.55,1.6,true),hi=med(1.0,1.9,true);
+  const sh=S.shape||(S.shape={kS:0,kW:0,kH:0,nS:0,nW:0,nH:0,told:false,armHint:false});
+  const ema=(k,n,v)=>{const al=sh[n]<3?.5:.18;sh[k]=sh[n]?sh[k]+(v-sh[k])*al:v;sh[n]++;};
+  ema('kS','nS',s/jh);
+  if(wa&&wa>=s*.5&&wa<=s*1.0)ema('kW','nW',wa/jh);
+  if(hi&&hi>=s*.6&&hi<=s*1.22)ema('kH','nH',hi/jh);
+  if(!sh.told&&sh.nS>=4&&sh.nW>=4&&sh.nH>=4){sh.told=true;setStatus('ok',`已偵測體型：${shapeText()}；衣服已依你的肩寬、腰、臀自動調整大小`);}
+  else if(!sh.told&&!sh.armHint&&sh.nS>=8&&(sh.nW<2||sh.nH<2)){sh.armHint=true;setStatus('wait','量體型中：手臂請稍微離開身體兩側，腰和臀會量得更準（目前先用肩寬調整）');}}
+function shapeText(){const sh=S.shape;if(!sh||sh.nS<3)return'';const w=sh.nW>=3?sh.kW/sh.kS:null,hh=sh.nH>=3?sh.kH/sh.kS:null;
+  let lab='標準型';if(hh!=null&&w!=null){if(hh>=1.0&&w<.8)lab='曲線型';else if(hh<.86)lab='寬肩型';else if(w>=.9)lab='直筒型';}
+  return `${lab}（肩 100・腰 ${w!=null?Math.round(w*100):'—'}・臀 ${hh!=null?Math.round(hh*100):'—'}）`;}
 function setMask(mk){if(maskCv.width!==mk.w||maskCv.height!==mk.h){maskCv.width=mk.w;maskCv.height=mk.h;}
   const x=maskCv.getContext('2d'),id=x.createImageData(mk.w,mk.h),d=id.data,a=mk.data;for(let i=0,j=0;i<a.length;i++,j+=4){d[j]=d[j+1]=d[j+2]=0;d[j+3]=a[i]*255;}x.putImageData(id,0,0);S.mask=true;}
 function personUpdate(L){const P=S.person,v=i=>L&&L[i]&&(L[i].visibility||0)>.55,pt=i=>[L[i].x,L[i].y];
@@ -160,7 +198,7 @@ $('btnRedo').addEventListener('click',()=>{if(!hist.r.length)return;const s=hist
 const selL=()=>S.layers.find(l=>l.id===S.sel);
 const hasSleeve=L=>L&&L.kind==='garment'&&!!G.G[L.type].sleeve;
 function addLayer(kind,type,quiet){const def=kind==='garment'?G.G[type]:G.PR[type];const n=S.layers.filter(l=>l.type===type).length+1;
-  const L={id:uid++,kind,type,name:def.name+(n>1?' '+n:''),fabric:S.fabric,colors:{...S.colors},fabScale:+$('fabScale').value,opacity:1,visible:true,dx:0,dy:0,scale:1,rot:0};
+  const L={id:uid++,kind,type,name:def.name+(n>1?' '+n:''),fabric:S.fabric,colors:{...S.colors},fabScale:+$('fabScale').value,opacity:1,visible:true,dx:0,dy:0,scale:1,rot:0,fit:1};
   if(kind==='garment'&&def.sleeve)L.sleeve={visible:true,fabric:S.fabric,colors:{...S.colors}};
   const rank=x=>x.kind==='prop'?3:({full:0,bottom:1,top:2}[G.G[x.type].cat]??2),rk=rank(L);let at=S.layers.length;
   for(let i=0;i<S.layers.length;i++)if(rank(S.layers[i])>rk){at=i;break;}
@@ -187,14 +225,14 @@ function partSrc(L){return S.part==='sleeve'&&hasSleeve(L)?L.sleeve:L;}
 function syncSel(){syncQuick();const L=selL();$('selCtl').classList.toggle('off',!L);$('selName').textContent=L?'已選取：'+L.name:'尚未選取圖層（點舞台上的衣服或列表）';
   const ps=$('parts');ps.hidden=!hasSleeve(L);
   if(hasSleeve(L)){ps.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.part===S.part)));$('sleeveOn').checked=L.sleeve.visible!==false;}
-  if(L){$('lyScale').value=L.scale;$('lyRot').value=L.rot;$('lyOpacity').value=L.opacity;$('fabScale').value=L.fabScale;const src=partSrc(L);S.colors={...src.colors};if(L.kind==='garment')S.fabric=src.fabric;$('stageHint').classList.add('gone');}
+  if(L){$('lyFit').value=L.fit||1;$('lyFit').disabled=L.kind!=='garment';$('lyScale').value=L.scale;$('lyRot').value=L.rot;$('lyOpacity').value=L.opacity;$('fabScale').value=L.fabScale;const src=partSrc(L);S.colors={...src.colors};if(L.kind==='garment')S.fabric=src.fabric;$('stageHint').classList.add('gone');}
   outs();paintSlots();markFabric();refreshThumbs();}
-function outs(){$('lyScaleOut').textContent=Math.round($('lyScale').value*100)+'%';$('lyRotOut').textContent=$('lyRot').value+'°';$('lyOpacityOut').textContent=Math.round($('lyOpacity').value*100)+'%';
+function outs(){{const v=+$('lyFit').value;$('lyFitOut').textContent=v<.96?'修身':v>1.06?'寬鬆':'合身';}$('lyScaleOut').textContent=Math.round($('lyScale').value*100)+'%';$('lyRotOut').textContent=$('lyRot').value+'°';$('lyOpacityOut').textContent=Math.round($('lyOpacity').value*100)+'%';
   $('fabScaleOut').textContent=(+$('fabScale').value).toFixed(1)+'×';
   $('tSizeOut').textContent=Math.round(S.tadj.s*100)+'%';$('tYOut').textContent=(S.tadj.y>0?'+':'')+S.tadj.y.toFixed(2);$('tXOut').textContent=(S.tadj.x>0?'+':'')+S.tadj.x.toFixed(2);}
 const bindRange=(id,key)=>{const el=$(id);el.addEventListener('input',()=>{const L=selL();if(L){L[key]=+el.value;if(key==='fabScale'&&L.sleeve)L.sleeve.fabScale=+el.value;S.dirty=true;}outs();});el.addEventListener('change',()=>{if(selL()){commit();renderLayers();}});};
-bindRange('lyScale','scale');bindRange('lyRot','rot');bindRange('lyOpacity','opacity');bindRange('fabScale','fabScale');
-$('lyCenter').addEventListener('click',()=>{const L=selL();if(!L)return;Object.assign(L,{dx:0,dy:0,scale:1,rot:0});syncSel();commit();S.dirty=true;});
+bindRange('lyFit','fit');bindRange('lyScale','scale');bindRange('lyRot','rot');bindRange('lyOpacity','opacity');bindRange('fabScale','fabScale');
+$('lyCenter').addEventListener('click',()=>{const L=selL();if(!L)return;Object.assign(L,{dx:0,dy:0,scale:1,rot:0,fit:1});syncSel();commit();S.dirty=true;});
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(!b)return;S.part=b.dataset.part;syncSel();
   setStatus('',{all:'現在改色、換布會套用到整件衣服',body:'現在改色、換布只套用到衣身',sleeve:'現在改色、換布只套用到袖子：可以做拼接設計'}[S.part]);});
 $('sleeveOn').addEventListener('change',e=>{const L=selL();if(!hasSleeve(L))return;L.sleeve.visible=e.target.checked;commit();renderLayers();S.dirty=true;});
@@ -286,11 +324,11 @@ async function startCam(deviceId){if(S.view!=='tryon')return;const btns=[$('btnC
     $('intro').hidden=true;$('btnCam').textContent='關閉鏡頭';$('btnCam').classList.add('on');$('btnShot').disabled=false;
     const list=await window.Camera.list(),sel=$('camSelect'),cur=window.Camera.currentId();
     sel.innerHTML=list.map((d,i)=>`<option value="${d.deviceId}" ${d.deviceId===cur?'selected':''}>${d.label||'鏡頭 '+(i+1)}</option>`).join('')||'<option>預設鏡頭</option>';sel.disabled=list.length<2;
-    S.person={raw:null,seen:0,alpha:0,state:'',side:false};S.mask=null;S.lastVT=-1;setAspect();
+    S.person={raw:null,seen:0,alpha:0,state:'',side:false};S.mask=null;S.shape=null;S.lastVT=-1;setAspect();
     setStatus('ok','鏡頭已開啟。接著載入 AI 姿勢定位…');loadPose();
   }catch(e){setStatus('warn',(e&&e.message)||'攝影機無法啟動');$('intro').hidden=false;}
   finally{btns.forEach(b=>b.disabled=false);S.dirty=true;}}
-async function loadPose(){const cfg=S.q==='quality'?{model:'full',seg:true}:{model:'lite',seg:false};S.poseFailed=false;S.poseLoading=true;
+async function loadPose(){const cfg=S.q==='quality'?{model:'full',seg:true}:{model:'lite',seg:true};S.poseFailed=false;S.poseLoading=true;
   setStatus('wait',`AI 定位載入中（${S.q==='quality'?'Full＋人物分割':'Lite'}，第一次需要網路，約 5–20 秒）…`);
   try{await window.Pose.load(cfg);if(!tryCam())return;S.person.state='';setStatus('wait','AI 定位就緒：請正面站好，讓肩膀到膝蓋入鏡');}
   catch(e){if(!tryCam())return;S.poseFailed=true;S.person.alpha=1;setStatus('warn','AI 定位無法載入（可能沒有網路或被學校網路擋住）。已改成手動對位：用左側「試穿微調」把衣服對到身上。');}
@@ -303,11 +341,12 @@ $('btnStart').addEventListener('click',()=>startCam());
 $('btnCam').addEventListener('click',()=>{window.Camera.isOn()?stopCam():startCam();});
 $('camSelect').addEventListener('change',e=>startCam(e.target.value));
 $('mirror').addEventListener('change',e=>{S.mirror=e.target.checked;S.dirty=true;});
+$('autoFit').addEventListener('change',e=>{S.autoFit=e.target.checked;S.dirty=true;setStatus('',S.autoFit?'已開啟自動體型：站好約 2 秒就會量好':'已關閉自動體型：改用骨架估計的標準寬度');});
 document.querySelectorAll('input[name=qmode]').forEach(r=>r.addEventListener('change',()=>{S.q=document.querySelector('input[name=qmode]:checked').value;S.mask=null;if(tryCam()&&!S.poseFailed)loadPose();else if(tryCam())loadPose();}));
 const bindAdj=(id,key)=>$(id).addEventListener('input',e=>{S.tadj[key]=+e.target.value;outs();S.dirty=true;});
 bindAdj('tSize','s');bindAdj('tY','y');bindAdj('tX','x');
 $('tReset').addEventListener('click',()=>{S.tadj={s:1,x:0,y:0};$('tSize').value=1;$('tY').value=0;$('tX').value=0;outs();S.dirty=true;});
-$('btnRelock').addEventListener('click',()=>{S.person.raw=null;S.person.state='';setStatus('wait','重新定位中：請正面站好');});
+$('btnRelock').addEventListener('click',()=>{S.person.raw=null;S.person.state='';S.shape=null;setStatus('wait','重新定位中：請正面站好');});
 document.addEventListener('visibilitychange',()=>{S.dirty=true;});
 /* iPad Safari：擋掉整頁雙指縮放（雙擊放大已由 CSS touch-action 關閉；舞台上的雙指手勢仍可縮放衣服） */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
