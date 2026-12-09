@@ -203,7 +203,7 @@ const selL=()=>S.layers.find(l=>l.id===S.sel);
 const hasSleeve=L=>L&&L.kind==='garment'&&!!G.G[L.type].sleeve;
 function addLayer(kind,type,quiet){const def=kind==='garment'?G.G[type]:G.PR[type];const n=S.layers.filter(l=>l.type===type).length+1;
   const L={id:uid++,kind,type,name:def.name+(n>1?' '+n:''),fabric:S.fabric,colors:{...S.colors},fabScale:+$('fabScale').value,opacity:1,visible:true,dx:0,dy:0,scale:1,rot:0,fit:1};
-  if(kind==='garment'&&def.sleeve)L.sleeve={visible:true,fabric:S.fabric,colors:{...S.colors}};
+  if(kind==='garment'&&def.sleeve)L.sleeve=def.sleeveDefault?{visible:true,fabric:'solid',colors:{...S.colors,...def.sleeveDefault}}:{visible:true,fabric:S.fabric,colors:{...S.colors}};
   const rank=x=>x.kind==='prop'?3:({full:0,bottom:1,top:2}[G.G[x.type].cat]??2),rk=rank(L);let at=S.layers.length;
   for(let i=0;i<S.layers.length;i++)if(rank(S.layers[i])>rk){at=i;break;}
   S.layers.splice(at,0,L);S.sel=L.id;S.part='all';renderLayers();syncSel();commit();S.dirty=true;
@@ -216,7 +216,7 @@ function renderLayers(){const ul=$('layers');$('stageHint').classList.toggle('go
   ul.innerHTML='';[...S.layers].reverse().forEach(L=>{const li=document.createElement('li');li.className=L.id===S.sel?'on':'';
     const c=document.createElement('canvas');G.thumb(c,L);li.appendChild(c);
     const nm=document.createElement('button');nm.type='button';nm.className='nm';
-    nm.innerHTML=`${L.name}<small>${L.kind==='garment'?F.DEF[L.fabric].name+(hasSleeve(L)?(L.sleeve.visible?'・含袖子':'・無袖'):'・單一圖層'):'配件'}</small>`;
+    nm.innerHTML=`${L.name}<small>${(F.DEF[L.fabric]||F.DEF.solid).name+(L.kind==='garment'?(hasSleeve(L)?(L.sleeve.visible?'・含袖子':'・無袖'):'・單一圖層'):'・配件')}</small>`;
     nm.addEventListener('click',()=>{S.sel=L.id;S.part='all';renderLayers();syncSel();S.dirty=true;});li.appendChild(nm);
     const b=document.createElement('div');b.className='lybtns';
     const mk=(t,lab,fn,pressed)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',lab+'：'+L.name);x.title=lab;if(pressed!==undefined)x.setAttribute('aria-pressed',String(pressed));x.addEventListener('click',fn);b.appendChild(x);};
@@ -233,7 +233,7 @@ function syncSel(){syncQuick();const L=selL();$('selCtl').classList.toggle('off'
   if(isTop){const w=L.wear||'auto';ws.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.wear===w)));$('wearNote').textContent=w==='auto'?(G.G[L.type].tuck?'有下身時會紮進去':'這件會穿在外面'):'';}
   const ps=$('parts');ps.hidden=!hasSleeve(L);
   if(hasSleeve(L)){ps.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.part===S.part)));$('sleeveOn').checked=L.sleeve.visible!==false;}
-  if(L){$('lyFit').value=L.fit||1;$('lyFit').disabled=L.kind!=='garment';$('lyScale').value=L.scale;$('lyRot').value=L.rot;$('lyOpacity').value=L.opacity;$('fabScale').value=L.fabScale;const src=partSrc(L);S.colors={...src.colors};if(L.kind==='garment')S.fabric=src.fabric;$('stageHint').classList.add('gone');}
+  if(L){$('lyFit').value=L.fit||1;$('lyFit').disabled=L.kind!=='garment';$('lyScale').value=L.scale;$('lyRot').value=L.rot;$('lyOpacity').value=L.opacity;$('fabScale').value=L.fabScale;const src=partSrc(L);S.colors={...src.colors};S.fabric=src.fabric||'solid';$('stageHint').classList.add('gone');}
   outs();paintSlots();markFabric();refreshThumbs();}
 function outs(){{const v=+$('lyFit').value;$('lyFitOut').textContent=v<.96?'修身':v>1.06?'寬鬆':'合身';}$('lyScaleOut').textContent=Math.round($('lyScale').value*100)+'%';$('lyRotOut').textContent=$('lyRot').value+'°';$('lyOpacityOut').textContent=Math.round($('lyOpacity').value*100)+'%';
   $('fabScaleOut').textContent=(+$('fabScale').value).toFixed(1)+'×';
@@ -292,10 +292,10 @@ $('palettes').addEventListener('click',e=>{const b=e.target.closest('button[data
 $('customColor').addEventListener('input',e=>applyColor(e.target.value));$('customColor').addEventListener('change',()=>{if(selL()){commit();renderLayers();}});
 function refreshThumbs(){document.querySelectorAll('#fabrics canvas').forEach(c=>{const x=c.getContext('2d');x.fillStyle=x.createPattern(F.tile(c.dataset.k,S.colors),'repeat');x.fillRect(0,0,c.width,c.height);});
   document.querySelectorAll('#garments canvas').forEach(c=>G.thumb(c,{kind:c.dataset.kind,type:c.dataset.t,fabric:S.fabric,colors:S.colors}));}
-$('fabrics').innerHTML=Object.entries(F.DEF).map(([k,d])=>`<button type="button" class="tile" data-k="${k}"><canvas width="64" height="64" data-k="${k}" aria-hidden="true"></canvas>${d.name}</button>`).join('');
+$('fabrics').innerHTML=Object.entries(F.DEF).map(([k,d])=>`<button type="button" class="tile" data-k="${k}"><canvas width="64" height="64" data-k="${k}" aria-hidden="true"></canvas><span>${d.name}</span>${d.from?`<small>${d.from}</small>`:''}</button>`).join('');
 function markFabric(){document.querySelectorAll('#fabrics .tile').forEach(t=>t.classList.toggle('on',t.dataset.k===S.fabric));}
 $('fabrics').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;S.fabric=b.dataset.k;const L=selL();
-  if(L&&L.kind==='garment'){if(S.part!=='sleeve')L.fabric=S.fabric;if(hasSleeve(L)&&S.part!=='body')L.sleeve.fabric=S.fabric;commit();renderLayers();}markFabric();refreshThumbs();S.dirty=true;});
+  if(L){if(S.part!=='sleeve')L.fabric=S.fabric;if(hasSleeve(L)&&S.part!=='body')L.sleeve.fabric=S.fabric;commit();renderLayers();}markFabric();refreshThumbs();S.dirty=true;});
 function paintGrid(){const isP=S.cat==='prop';const items=isP?Object.entries(G.PR):Object.entries(G.G).filter(([,d])=>d.cat===S.cat);
   const g=$('garments');g.className=isP?'grid4':'grid3';
   g.innerHTML=items.map(([k,d])=>`<button type="button" class="tile" data-kind="${isP?'prop':'garment'}" data-t="${k}" aria-label="加入${d.name}"><canvas data-kind="${isP?'prop':'garment'}" data-t="${k}" aria-hidden="true"></canvas><span>${d.name}</span>${d.from?`<small>${d.from}</small>`:''}</button>`).join('');

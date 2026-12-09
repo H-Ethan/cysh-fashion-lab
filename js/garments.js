@@ -267,56 +267,158 @@
     kente:{cat:'full',name:'肯特布披掛',from:'迦納',note:'肯特布源自迦納的阿散蒂人與埃維人，用窄布條手織後拼接，每種圖紋與顏色都有名稱與意義。',center:[0,1.2],
       outline:[[-1.04,.24],[-.4,.12],[.2,-.06],[.62,-.1],[1.12,-.02],[1.26,.4],[1.18,1.4],[1.22,2.9],[-1.22,2.9],[-1.16,1.4],[-1.07,.6]],
       detail(ctx,f,c){const cols=[c.accent,c.sub,c.main,'#1F1B2E'];let i=0;for(let t=-.15;t<2.95;t+=.22,i++){band(ctx,f,t,t+.07,cols[i%4]);for(let u=-1.3;u<1.35;u+=.32)fillP(ctx,f,[[u,t+.07],[u+.14,t+.07],[u+.14,t+.22],[u,t+.22]],F.rgba(cols[(i+1)%4],.75));}
-        solid(ctx,f,'rgba(0,0,0,.25)',.02);L(ctx,f,[[.6,-.06],[-.2,.6],[-.5,1.4]]);L(ctx,f,[[1.0,.1],[.5,1.0],[.4,2.0]]);}}
+        solid(ctx,f,'rgba(0,0,0,.25)',.02);L(ctx,f,[[.6,-.06],[-.2,.6],[-.5,1.4]]);L(ctx,f,[[1.0,.1],[.5,1.0],[.4,2.0]]);}},
+    /* ---------- 第三批款式 ---------- */
+    polo:{cat:'top',name:'POLO 衫',center:[0,.5],sleeve:{len:.3,w0:.36,w1:.31,cuff:true},
+      outline:sym([[-.24,-.07],[-1.0,-.01],[-1.05,.13],[-.97,.32],[-.95,.55],[-1.03,1.02]],null,[0,.04]),
+      detail(ctx,f,c){fillP(ctx,f,[[-.08,.02],[.08,.02],[.08,.38],[-.08,.38]],F.rgba(c.sub,.9));for(const t of[.12,.26])button(ctx,f.P(0,t),f.halfW*.03,c.accent);
+        for(const s of[-1,1])fillP(ctx,f,[[s*.04,-.03],[s*.26,-.1],[s*.38,.1],[s*.08,.1]],c.sub);
+        const p=f.P(-.55,.25);ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(p.x,p.y,f.halfW*.06,0,Math.PI*2);ctx.fill();stitch(ctx,f,W55);L(ctx,f,[[-1.1,.95],[1.1,.95]]);}},
+    blouse:{cat:'top',name:'荷葉領上衣',center:[0,.45],sleeve:{len:1,w0:.32,w1:.3,shape:'puff'},
+      outline:sym([[-.26,-.06],[-1.0,-.01],[-1.04,.14],[-.97,.4],[-.95,.6],[-1.0,.95]],null,[0,.08]),
+      detail(ctx,f,c){ctx.setLineDash([]);for(let i=0;i<=8;i++){const u=-.5+i*.125,p=f.P(u,i===0||i===8?-.02:.0+Math.sin(i/8*Math.PI)*.08);ctx.fillStyle=i%2?c.sub:F.shade(c.sub,.2);ctx.beginPath();ctx.arc(p.x,p.y,f.halfW*.1,0,Math.PI*2);ctx.fill();}
+        for(let t=.16;t<.9;t+=.09){const p=f.P(0,t);ctx.fillStyle=c.sub;ctx.beginPath();ctx.ellipse(p.x,p.y,f.halfW*.1,f.halfW*.05,0,0,Math.PI*2);ctx.fill();}
+        solid(ctx,f,'rgba(0,0,0,.12)',.012);for(const u of[-.5,-.35,.35,.5])L(ctx,f,[[u,.2],[u,.8]]);}},
+    sweater:{cat:'top',name:'毛衣',center:[0,.5],sleeve:{len:1,w0:.38,w1:.28,cuff:true},
+      outline:sym([[-.26,-.07],[-1.04,-.01],[-1.08,.16],[-1.03,.5],[-1.06,1.08]],null,[0,.04]),
+      detail(ctx,f,c){band(ctx,f,.2,.34,F.rgba(c.sub,.9));solid(ctx,f,c.accent,.03);zig(ctx,f,.27,.04,-1.3,1.3,22);band(ctx,f,.98,1.1,c.sub);
+        solid(ctx,f,F.shade(c.sub,-.2),.06);L(ctx,f,[[-.26,-.06],[0,.05],[.26,-.06]]);
+        solid(ctx,f,'rgba(0,0,0,.14)',.014);for(let u=-1;u<=1;u+=.1)L(ctx,f,[[u,.99],[u,1.09]]);for(const u of[-.45,.45]){zig(ctx,f,.6,.0,u-.06,u+.06,1);for(let t=.42;t<.95;t+=.1)L(ctx,f,[[u-.07,t],[u+.07,t+.05]]);}}},
+    bomber:{cat:'top',name:'飛行外套',center:[0,.5],sleeve:{len:1,w0:.4,w1:.3,cuff:'accent'},
+      outline:sym([[-.3,-.07],[-1.08,-.01],[-1.12,.18],[-1.07,.5],[-1.04,.86],[-.98,.98]],null,[0,.0]),
+      detail(ctx,f,c){band(ctx,f,.86,.98,c.accent);solid(ctx,f,c.sub,.02);for(const t of[.9,.94])L(ctx,f,[[-1.1,t],[1.1,t]]);
+        solid(ctx,f,c.accent,.07);L(ctx,f,[[-.3,-.06],[0,.02],[.3,-.06]]);
+        solid(ctx,f,'#CFC9C0',.035);L(ctx,f,[[0,.02],[0,.97]]);ctx.setLineDash([f.halfW*.02,f.halfW*.02]);ctx.strokeStyle='#8E877C';ctx.lineWidth=f.halfW*.06;L(ctx,f,[[0,.05],[0,.95]]);
+        stitch(ctx,f,W55);L(ctx,f,[[-.75,.55],[-.5,.75]]);L(ctx,f,[[.75,.55],[.5,.75]]);
+        fillP(ctx,f,[[-.7,.15],[-.45,.15],[-.45,.3],[-.7,.3]],c.sub);}},
+    kurta:{cat:'top',name:'庫爾塔衫',from:'南亞',note:'庫爾塔是南亞常見的寬鬆長上衣，兩側開衩，男女都穿，常搭配長褲。',center:[0,1.0],sleeve:{len:.95,w0:.34,w1:.27},
+      outline:sym([[-.18,-.1],[-.3,-.06],[-1.0,-.01],[-1.06,.14],[-1.0,.45],[-1.06,1.0],[-1.14,1.5],[-1.22,2.05]],null,[0,-.12]),
+      detail(ctx,f,c){band(ctx,f,-.14,-.04,c.accent,-.4,.4);fillP(ctx,f,[[-.08,-.04],[.08,-.04],[.08,.48],[-.08,.48]],F.rgba(c.sub,.92));
+        for(const t of[.08,.2,.32,.44])button(ctx,f.P(0,t),f.halfW*.03,c.accent);solid(ctx,f,c.accent,.03);zig(ctx,f,.52,.03,-.3,.3,8);
+        solid(ctx,f,'rgba(0,0,0,.3)',.02);L(ctx,f,[[-1.12,1.35],[-1.2,2.04]]);L(ctx,f,[[1.12,1.35],[1.2,2.04]]);band(ctx,f,1.94,2.06,c.accent);}},
+    barong:{cat:'top',name:'巴隆衫',from:'菲律賓',note:'巴隆他加祿是菲律賓的正式服裝，傳統用鳳梨纖維（piña）織成薄透的布，以刺繡裝飾，穿在外面不紮。',center:[0,.55],sleeve:{len:1,w0:.33,w1:.24,cuff:true},
+      outline:sym([[-.24,-.07],[-1.02,-.01],[-1.06,.14],[-.98,.45],[-1.02,1.15]],null,[0,.04]),
+      detail(ctx,f,c){band(ctx,f,-.2,1.3,'rgba(255,255,255,.22)');solid(ctx,f,c.accent,.025);
+        for(const u of[-.35,.35]){L(ctx,f,[[u,.08],[u,1.05]]);for(let t=.14;t<1.05;t+=.16){const p=f.P(u,t),r=f.halfW*.05;ctx.setLineDash([]);ctx.fillStyle=c.accent;for(let k=0;k<4;k++){const a=k*Math.PI/2+.6;ctx.beginPath();ctx.ellipse(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,r*.8,r*.4,a,0,Math.PI*2);ctx.fill();}}}
+        for(const t of[.12,.26,.4])button(ctx,f.P(0,t),f.halfW*.03,c.sub);fillP(ctx,f,[[-.24,-.07],[.24,-.07],[.2,.02],[-.2,.02]],c.sub);}},
+    jeans:{cat:'bottom',name:'牛仔直筒褲',center:[0,1.6],
+      outline:sym([[-.95,.46],[-1.03,1.0],[-.95,2.0],[-.84,2.96],[-.22,2.96],[-.1,1.5]],[0,1.16],[0,.46]),
+      detail(ctx,f,c){band(ctx,f,.46,.56,F.shade(c.main,-.1));stitch(ctx,f,F.rgba(c.accent,.95),.022);L(ctx,f,[[-.95,.6],[-.62,.66],[-.5,.85]]);L(ctx,f,[[.95,.6],[.62,.66],[.5,.85]]);
+        L(ctx,f,[[0,.56],[0,.92],[.18,1.0],[.2,.58]]);L(ctx,f,[[-.98,1.0],[-.92,2.9]]);L(ctx,f,[[.98,1.0],[.92,2.9]]);
+        for(const u of[-.75,-.3,.3,.75]){ctx.setLineDash([]);fillP(ctx,f,[[u-.03,.46],[u+.03,.46],[u+.03,.58],[u-.03,.58]],F.shade(c.main,-.2));}
+        band(ctx,f,2.82,2.96,F.shade(c.main,.25));button(ctx,f.P(0,.51),f.halfW*.04,c.accent);}},
+    cargo:{cat:'bottom',name:'工作褲',center:[0,1.6],
+      outline:sym([[-.95,.46],[-1.06,1.0],[-1.08,2.0],[-.96,2.96],[-.16,2.96],[-.08,1.45]],[0,1.16],[0,.46]),
+      detail(ctx,f,c){band(ctx,f,.46,.56,c.sub);for(const s of[-1,1]){fillP(ctx,f,[[s*1.08,1.4],[s*.62,1.4],[s*.62,1.85],[s*1.08,1.85]],F.shade(c.main,-.12));fillP(ctx,f,[[s*1.09,1.36],[s*.6,1.36],[s*.6,1.5],[s*1.09,1.5]],F.shade(c.main,-.22));button(ctx,f.P(s*.85,1.45),f.halfW*.035,c.accent);}
+        stitch(ctx,f,W55);L(ctx,f,[[-1.0,2.0],[-.2,2.0]]);L(ctx,f,[[1.0,2.0],[.2,2.0]]);band(ctx,f,2.84,2.96,c.sub);solid(ctx,f,c.accent,.02);L(ctx,f,[[-.1,.56],[-.14,.72]]);L(ctx,f,[[.1,.56],[.14,.72]]);}},
+    wrapskirt:{cat:'bottom',name:'圍裹裙',center:[0,1.3],
+      outline:sym([[-.95,.46],[-1.04,.95],[-1.3,1.7],[-1.36,2.2]],[0,2.24],[0,.46]),
+      detail(ctx,f,c){fillP(ctx,f,[[.55,.48],[1.5,.48],[1.5,2.3],[.1,2.3]],'rgba(0,0,0,.12)');solid(ctx,f,c.sub,.05);L(ctx,f,[[.55,.5],[.4,1.2],[.12,2.22]]);band(ctx,f,.46,.55,c.sub);
+        stitch(ctx,f,W55);L(ctx,f,[[-1.32,2.14],[1.32,2.14]]);},
+      over(ctx,f,c){const k=f.P(.6,.52),r=f.halfW;ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.beginPath();ctx.ellipse(k.x-r*.1,k.y-r*.02,r*.12,r*.06,-.4,0,Math.PI*2);ctx.ellipse(k.x+r*.1,k.y-r*.02,r*.12,r*.06,.4,0,Math.PI*2);ctx.fill();ctx.fillRect(k.x-r*.03,k.y,r*.05,r*.4);ctx.fillRect(k.x+r*.02,k.y,r*.05,r*.32);}},
+    circle:{cat:'bottom',name:'中長傘裙',center:[0,1.4],
+      outline:sym([[-.95,.46],[-1.05,.8],[-1.6,1.6],[-2.0,2.32]],[0,2.4],[0,.46]),
+      detail(ctx,f,c){band(ctx,f,.46,.56,c.sub);solid(ctx,f,'rgba(0,0,0,.18)',.016);for(let i=-6;i<=6;i++)L(ctx,f,[[i*.14,.58],[i*.32,2.36]]);band(ctx,f,2.22,2.42,F.rgba(c.accent,.9));}},
+    hakama:{cat:'bottom',name:'袴',from:'日本',note:'袴是日本傳統的寬褶褲（也有裙式），穿在和服外面；現在常見於劍道、弓道與畢業典禮。',center:[0,1.5],
+      outline:sym([[-.98,.42],[-1.1,.9],[-1.4,2.0],[-1.55,2.9],[-.08,2.9],[-.04,1.9]],[0,1.7],[0,.42]),
+      detail(ctx,f,c){band(ctx,f,.42,.54,c.sub);solid(ctx,f,'rgba(0,0,0,.28)',.03);for(const u of[-.75,-.45,-.18,.18,.45,.75])L(ctx,f,[[u,.55],[u*1.6,2.88]]);
+        solid(ctx,f,c.sub,.05);L(ctx,f,[[-.9,.46],[0,.6],[.9,.46]]);}},
+    shirtdress:{cat:'full',name:'襯衫洋裝',center:[0,1.0],sleeve:{len:.32,w0:.34,w1:.3,cuff:true},
+      outline:sym([[-.24,-.07],[-1.0,-.01],[-1.05,.13],[-.95,.32],[-.9,.5],[-1.05,.95],[-1.3,1.6],[-1.42,2.06]],[0,2.1],[0,.06]),
+      detail(ctx,f,c){for(const s of[-1,1])fillP(ctx,f,[[s*.04,.02],[s*.26,-.09],[s*.38,.12],[s*.08,.16]],c.sub);solid(ctx,f,F.rgba(c.sub,.9),.025);L(ctx,f,[[0,.08],[0,2.06]]);
+        for(const t of[.2,.35,.7,1.0,1.3,1.6])button(ctx,f.P(.06,t),f.halfW*.035,c.accent);band(ctx,f,.47,.56,c.sub);
+        const k=f.P(.06,.515),r=f.halfW;ctx.setLineDash([]);ctx.strokeStyle=c.accent;ctx.lineWidth=r*.03;ctx.strokeRect(k.x-r*.08,k.y-r*.06,r*.16,r*.12);
+        stitch(ctx,f,W55);for(const s of[-1,1])L(ctx,f,[[s*.75,.18],[s*.4,.18],[s*.4,.36],[s*.75,.36],[s*.75,.18]]);}},
+    slipdress:{cat:'full',name:'細肩帶洋裝',center:[0,1.1],
+      outline:sym([[-.22,.13],[-.95,.08],[-1.0,.3],[-.92,.5],[-1.05,1.0],[-1.12,1.8],[-1.15,2.5]],null,[0,.22]),
+      detail(ctx,f,c){solid(ctx,f,'rgba(255,255,255,.22)',.05);for(const u of[-.6,-.2,.2,.6])L(ctx,f,[[u,.4],[u*1.2,2.45]]);band(ctx,f,2.36,2.5,F.rgba(c.sub,.9));solid(ctx,f,c.accent,.025);zig(ctx,f,2.36,.025,-1.3,1.3,26);
+        solid(ctx,f,c.sub,.04);L(ctx,f,[[-.95,.1],[-.22,.15],[0,.23],[.22,.15],[.95,.1]]);},
+      over(ctx,f,c){solid(ctx,f,c.sub,.04);L(ctx,f,[[-.5,.12],[-.55,-.06]]);L(ctx,f,[[.5,.12],[.55,-.06]]);}},
+    dirndl:{cat:'full',name:'迪恩德爾',from:'德國・奧地利',note:'迪恩德爾是德國南部與奧地利阿爾卑斯山區的傳統服裝：緊身胸衣、白襯衫、寬裙和圍裙。',center:[0,1.1],sleeve:{len:.28,w0:.42,w1:.36,shape:'puff'},sleeveDefault:{main:'#F7F2E8',sub:'#FFFFFF'},
+      outline:sym([[-.3,-.06],[-1.0,-.01],[-1.04,.14],[-.95,.34],[-.9,.5],[-1.2,.9],[-1.6,2.0],[-1.7,2.4]],[0,2.44],[0,.1]),
+      detail(ctx,f,c,L0){fillP(ctx,f,[[-1.1,-.1],[1.1,-.1],[1.1,.06],[.5,.2],[-.5,.2],[-1.1,.06]],'#F7F2E8');
+        solid(ctx,f,'rgba(0,0,0,.12)',.012);for(const u of[-.3,-.15,0,.15,.3])L(ctx,f,[[u,-.04],[u,.16]]);
+        solid(ctx,f,c.accent,.025);for(let t=.22;t<.48;t+=.07){L(ctx,f,[[-.12,t],[.12,t+.07]]);L(ctx,f,[[.12,t],[-.12,t+.07]]);}
+        fillP(ctx,f,[[-.6,.54],[.6,.54],[.85,2.2],[-.85,2.2]],pat(ctx,f,L0,swap(c)));solid(ctx,f,'rgba(0,0,0,.15)',.014);for(const u of[-.4,0,.4])L(ctx,f,[[u,.6],[u*1.3,2.15]]);
+        band(ctx,f,.48,.56,c.sub);solid(ctx,f,'rgba(0,0,0,.18)',.016);for(const u of[-1.3,-1.0,1.0,1.3])L(ctx,f,[[u*.8,.6],[u,2.38]]);},
+      over(ctx,f,c){const k=f.P(-.55,.53),r=f.halfW;ctx.setLineDash([]);ctx.fillStyle=c.sub;ctx.beginPath();ctx.ellipse(k.x-r*.1,k.y,r*.12,r*.06,-.4,0,Math.PI*2);ctx.ellipse(k.x+r*.1,k.y,r*.12,r*.06,.4,0,Math.PI*2);ctx.fill();ctx.fillRect(k.x-r*.05,k.y,r*.05,r*.42);ctx.fillRect(k.x+r*.02,k.y,r*.05,r*.36);}},
+    kebaya:{cat:'full',name:'可巴雅',from:'印尼・馬來西亞',note:'可巴雅是東南亞（印尼、馬來西亞、新加坡等地）的傳統上衣，常有蕾絲或刺繡，搭配蠟染長裙。',center:[0,1.2],sleeve:{len:1,w0:.3,w1:.22},
+      outline:sym([[-.26,-.06],[-1.0,-.01],[-1.04,.14],[-.96,.4],[-1.02,.9],[-1.06,1.8],[-1.0,2.9]],null,[0,.4]),
+      detail(ctx,f,c,L0){fillP(ctx,f,[[-2,1.08],[2,1.08],[2,3.0],[-2,3.0]],F.pattern(ctx,'batik',swap(c),L0.fabScale,f.angle,f.halfW));
+        solid(ctx,f,'rgba(0,0,0,.25)',.02);L(ctx,f,[[.5,1.1],[.3,2.88]]);band(ctx,f,2.78,2.9,c.accent);
+        solid(ctx,f,c.sub,.05);zig(ctx,f,1.06,.03,-1.1,1.1,26);L(ctx,f,[[-.26,-.05],[0,.4]]);L(ctx,f,[[.26,-.05],[0,.4]]);
+        for(const t of[.48,.64,.8]){const p=f.P(0,t),r=f.halfW*.05;ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();}
+        solid(ctx,f,c.accent,.012);L(ctx,f,[[0,.48],[0,.8]]);}}
 
   };
 
   /* 穿法：這些上衣和下身一起穿時，預設紮進去（惠皮爾在瓜地馬拉也常紮進長裙裡） */
-  for(const k of['tee','shirt','wrap','cami','offsh','huipil','crop'])G[k].tuck=true;
-  for(const k of['jacket','deco','cardigan','trench','vest','poncho','hoodie','dashiki'])G[k].outer=true;
+  for(const k of['tee','shirt','wrap','cami','offsh','huipil','crop','polo','blouse'])G[k].tuck=true;
+  for(const k of['jacket','deco','cardigan','trench','vest','poncho','hoodie','dashiki','bomber','kurta','barong'])G[k].outer=true;
   for(const k in G)G[k].topT=Math.min(...G[k].outline.map(p=>p[1]));
 
   /* ===================== 配件 ===================== */
   const PR={
     hat:{name:'帽子',at:[0,-.6],tk:.5,draw(ctx,c){const p=new Path2D();p.ellipse(0,16,84,16,0,0,Math.PI*2);p.rect(-40,-34,80,50);return{p,paint(){ctx.setLineDash([]);
       ctx.fillStyle=F.shade(c.main,-.15);ctx.beginPath();ctx.ellipse(0,16,84,16,0,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=c.main;ctx.beginPath();ctx.moveTo(-38,14);ctx.bezierCurveTo(-42,-40,42,-40,38,14);ctx.closePath();ctx.fill();
+      ctx.fillStyle=c.fab;ctx.beginPath();ctx.moveTo(-38,14);ctx.bezierCurveTo(-42,-40,42,-40,38,14);ctx.closePath();ctx.fill();
       ctx.fillStyle=c.accent;ctx.fillRect(-39,0,78,10);ctx.fillStyle=c.sub;ctx.beginPath();ctx.arc(24,4,8,0,Math.PI*2);ctx.fill();}};}},
     necklace:{name:'項鍊',at:[0,.08],tk:.7,draw(ctx,c){const p=new Path2D();p.rect(-46,-32,92,82);return{p,paint(){ctx.setLineDash([]);
       for(let i=0;i<=16;i++){const a=Math.PI*(i/16);const x=-Math.cos(a)*42,y=-26+Math.sin(a)*52;ctx.fillStyle=i%2?c.accent:c.sub;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();}
       ctx.fillStyle=c.main;ctx.beginPath();ctx.moveTo(0,28);ctx.lineTo(10,40);ctx.lineTo(0,52);ctx.lineTo(-10,40);ctx.closePath();ctx.fill();ctx.strokeStyle=c.accent;ctx.lineWidth=2;ctx.stroke();}};}},
     bowtie:{name:'領結',at:[0,-.02],draw(ctx,c){const p=new Path2D();p.moveTo(-34,-16);p.lineTo(0,0);p.lineTo(-34,16);p.closePath();p.moveTo(34,-16);p.lineTo(0,0);p.lineTo(34,16);p.closePath();p.rect(-8,-9,16,18);
-      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.fill(p);ctx.fillStyle=F.shade(c.accent,-.3);ctx.fillRect(-8,-9,16,18);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.5;ctx.stroke(p);}};}},
+      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.fillStyle=F.shade(c.main,-.3);ctx.fillRect(-8,-9,16,18);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.5;ctx.stroke(p);}};}},
     tie:{name:'領帶',at:[0,.3],tk:.55,draw(ctx,c){const p=new Path2D();p.moveTo(-9,-40);p.lineTo(9,-40);p.lineTo(6,-28);p.lineTo(16,86);p.lineTo(0,104);p.lineTo(-16,86);p.lineTo(-6,-28);p.closePath();
-      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.fill(p);ctx.save();ctx.clip(p);ctx.strokeStyle=c.sub;ctx.lineWidth=5;for(let y=-40;y<110;y+=18){ctx.beginPath();ctx.moveTo(-20,y);ctx.lineTo(20,y+16);ctx.stroke();}ctx.restore();
-        ctx.fillStyle=F.shade(c.accent,-.3);ctx.fillRect(-9,-40,18,12);}};}},
-    scarf:{name:'領巾',at:[0,-.02],draw(ctx,c){const p=new Path2D();p.moveTo(-30,-8);p.lineTo(30,-8);p.lineTo(8,8);p.lineTo(18,46);p.lineTo(4,42);p.lineTo(0,14);p.lineTo(-4,42);p.lineTo(-18,46);p.lineTo(-8,8);p.closePath();return{p,paint(){ctx.fillStyle=c.accent;ctx.fill(p);ctx.fillStyle=c.main;ctx.beginPath();ctx.arc(0,4,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=2;ctx.setLineDash([3,3]);ctx.stroke(p);ctx.setLineDash([]);}};}},
+      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.save();ctx.clip(p);ctx.strokeStyle=F.rgba(c.sub,.6);ctx.lineWidth=5;for(let y=-40;y<110;y+=18){ctx.beginPath();ctx.moveTo(-20,y);ctx.lineTo(20,y+16);ctx.stroke();}ctx.restore();
+        ctx.fillStyle=F.shade(c.main,-.3);ctx.fillRect(-9,-40,18,12);}};}},
+    scarf:{name:'領巾',at:[0,-.02],draw(ctx,c){const p=new Path2D();p.moveTo(-30,-8);p.lineTo(30,-8);p.lineTo(8,8);p.lineTo(18,46);p.lineTo(4,42);p.lineTo(0,14);p.lineTo(-4,42);p.lineTo(-18,46);p.lineTo(-8,8);p.closePath();return{p,paint(){ctx.fillStyle=c.fab;ctx.fill(p);ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,4,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=2;ctx.setLineDash([3,3]);ctx.stroke(p);ctx.setLineDash([]);}};}},
     shawl:{name:'披肩',at:[0,.06],tk:.34,draw(ctx,c){const p=new Path2D();p.moveTo(-118,-18);p.quadraticCurveTo(0,-34,118,-18);p.lineTo(126,150);p.lineTo(92,150);p.lineTo(80,30);p.quadraticCurveTo(0,120,-80,30);p.lineTo(-92,150);p.lineTo(-126,150);p.closePath();
-      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.sub;ctx.fill(p);ctx.save();ctx.clip(p);ctx.fillStyle=F.rgba(c.accent,.85);for(const y of[10,40])ctx.fillRect(-140,y,280,8);ctx.restore();
+      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.save();ctx.clip(p);ctx.fillStyle=F.rgba(c.accent,.85);for(const y of[10,40])ctx.fillRect(-140,y,280,8);ctx.restore();
         ctx.strokeStyle=c.accent;ctx.lineWidth=2;for(const x0 of[-126,92])for(let x=x0;x<=x0+34;x+=5){ctx.beginPath();ctx.moveTo(x,150);ctx.lineTo(x,166);ctx.stroke();}}};}},
-    belt:{name:'腰帶',at:[0,.53],tk:.38,belt:true,draw(ctx,c,f){const w=(f.waistHalf/f.halfW)*100*1.06;const p=new Path2D();p.rect(-w,-8,w*2,16);return{p,paint(){ctx.fillStyle=F.shade(c.sub,-.25);ctx.fill(p);ctx.strokeStyle=c.accent;ctx.lineWidth=5;ctx.strokeRect(-12,-12,24,24);ctx.setLineDash([4,3]);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-w,-5);ctx.lineTo(w,-5);ctx.moveTo(-w,5);ctx.lineTo(w,5);ctx.stroke();ctx.setLineDash([]);}};}},
+    belt:{name:'腰帶',at:[0,.53],tk:.38,belt:true,draw(ctx,c,f){const w=(f.waistHalf/f.halfW)*100*1.06;const p=new Path2D();p.rect(-w,-8,w*2,16);return{p,paint(){ctx.fillStyle=c.fab;ctx.fill(p);ctx.strokeStyle=c.accent;ctx.lineWidth=5;ctx.strokeRect(-12,-12,24,24);ctx.setLineDash([4,3]);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-w,-5);ctx.lineTo(w,-5);ctx.moveTo(-w,5);ctx.lineTo(w,5);ctx.stroke();ctx.setLineDash([]);}};}},
     sash:{name:'斜背帶',at:[0,.5],tk:.3,draw(ctx,c){const p=new Path2D();p.moveTo(64,-150);p.lineTo(96,-136);p.lineTo(-70,140);p.lineTo(-100,124);p.closePath();
-      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.fill(p);ctx.strokeStyle=c.sub;ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke(p);ctx.setLineDash([]);}};}},
+      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.strokeStyle=c.accent;ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke(p);ctx.setLineDash([]);}};}},
     brooch:{name:'胸花',at:[-.5,.2],draw(ctx,c){const p=new Path2D();p.arc(0,0,22,0,Math.PI*2);return{p,paint(){ctx.setLineDash([]);
-      for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.fillStyle=i%2?c.accent:F.shade(c.accent,.25);ctx.beginPath();ctx.ellipse(Math.cos(a)*11,Math.sin(a)*11,11,7,a,0,Math.PI*2);ctx.fill();}
+      for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.fillStyle=i%2?c.fab:F.shade(c.main,.25);ctx.beginPath();ctx.ellipse(Math.cos(a)*11,Math.sin(a)*11,11,7,a,0,Math.PI*2);ctx.fill();}
       ctx.fillStyle=c.sub;ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.main;ctx.beginPath();ctx.ellipse(16,22,10,5,.8,0,Math.PI*2);ctx.fill();}};}},
-    patch:{name:'布章',at:[.55,.3],draw(ctx,c){const p=new Path2D();p.arc(0,0,18,0,Math.PI*2);return{p,paint(){ctx.fillStyle=c.accent;ctx.fill(p);ctx.setLineDash([3,2.5]);ctx.strokeStyle=c.sub;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c.main;ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?4:10,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();}};}},
+    patch:{name:'布章',at:[.55,.3],draw(ctx,c){const p=new Path2D();p.arc(0,0,18,0,Math.PI*2);return{p,paint(){ctx.fillStyle=c.fab;ctx.fill(p);ctx.setLineDash([3,2.5]);ctx.strokeStyle=c.accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c.sub;ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?4:10,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();}};}},
     buttons:{name:'鈕扣',at:[0,.72],draw(ctx,c){const p=new Path2D();p.rect(-10,-38,20,76);return{p,paint(){for(const y of[-26,0,26])button(ctx,{x:0,y},8,c.accent);}};}},
-    pocket:{name:'口袋',at:[.55,.86],draw(ctx,c){const p=new Path2D();p.rect(-22,-16,44,40);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.sub;ctx.fill(p);ctx.fillStyle=F.shade(c.sub,-.2);ctx.fillRect(-23,-18,46,12);ctx.setLineDash([3,2.5]);ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.5;ctx.strokeRect(-18,-2,36,22);ctx.setLineDash([]);button(ctx,{x:0,y:-12},4,c.accent);}};}},
-    epaulette:{name:'肩飾',at:[-.86,.03],draw(ctx,c){const p=new Path2D();p.rect(-24,-8,48,28);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.fillRect(-24,-8,48,12);ctx.strokeStyle=c.accent;ctx.lineWidth=2;for(let x=-22;x<=22;x+=4){ctx.beginPath();ctx.moveTo(x,4);ctx.lineTo(x,20);ctx.stroke();}button(ctx,{x:16,y:-2},4,c.sub);}};}},
+    pocket:{name:'口袋',at:[.55,.86],draw(ctx,c){const p=new Path2D();p.rect(-22,-16,44,40);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.fillStyle=F.shade(c.main,-.2);ctx.fillRect(-23,-18,46,12);ctx.setLineDash([3,2.5]);ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.5;ctx.strokeRect(-18,-2,36,22);ctx.setLineDash([]);button(ctx,{x:0,y:-12},4,c.accent);}};}},
+    epaulette:{name:'肩飾',at:[-.86,.03],draw(ctx,c){const p=new Path2D();p.rect(-24,-8,48,28);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fillRect(-24,-8,48,12);ctx.strokeStyle=c.accent;ctx.lineWidth=2;for(let x=-22;x<=22;x+=4){ctx.beginPath();ctx.moveTo(x,4);ctx.lineTo(x,20);ctx.stroke();}button(ctx,{x:16,y:-2},4,c.sub);}};}},
     fan:{name:'扇子',at:[1.45,.7],tk:.75,draw(ctx,c){const p=new Path2D();p.moveTo(0,30);p.arc(0,30,58,-Math.PI*.85,-Math.PI*.15);p.closePath();return{p,paint(){ctx.setLineDash([]);
-      for(let i=0;i<8;i++){const a0=-Math.PI*.85+i*Math.PI*.7/8,a1=a0+Math.PI*.7/8;ctx.fillStyle=i%2?c.main:c.sub;ctx.beginPath();ctx.moveTo(0,30);ctx.arc(0,30,58,a0,a1);ctx.closePath();ctx.fill();}
+      for(let i=0;i<8;i++){const a0=-Math.PI*.85+i*Math.PI*.7/8,a1=a0+Math.PI*.7/8;ctx.fillStyle=i%2?c.fab:c.sub;ctx.beginPath();ctx.moveTo(0,30);ctx.arc(0,30,58,a0,a1);ctx.closePath();ctx.fill();}
       ctx.strokeStyle=c.accent;ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,30,56,-Math.PI*.85,-Math.PI*.15);ctx.stroke();ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,30,5,0,Math.PI*2);ctx.fill();}};}},
-    bag:{name:'包袋',at:[1.4,1.0],draw(ctx,c){const p=new Path2D();p.moveTo(-30,-10);p.lineTo(30,-10);p.lineTo(36,34);p.lineTo(-36,34);p.closePath();p.moveTo(-14,-10);p.arc(0,-10,14,Math.PI,0);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.main;const b=new Path2D();b.moveTo(-30,-10);b.lineTo(30,-10);b.lineTo(36,34);b.lineTo(-36,34);b.closePath();ctx.fill(b);
+    bag:{name:'包袋',at:[1.4,1.0],draw(ctx,c){const p=new Path2D();p.moveTo(-30,-10);p.lineTo(30,-10);p.lineTo(36,34);p.lineTo(-36,34);p.closePath();p.moveTo(-14,-10);p.arc(0,-10,14,Math.PI,0);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;const b=new Path2D();b.moveTo(-30,-10);b.lineTo(30,-10);b.lineTo(36,34);b.lineTo(-36,34);b.closePath();ctx.fill(b);
       ctx.strokeStyle=c.sub;ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-10,16,Math.PI,0);ctx.stroke();ctx.fillStyle=c.accent;ctx.fillRect(-30,2,60,6);ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.stroke(b);ctx.setLineDash([]);}};}},
-    beret:{name:'貝雷帽',at:[-.12,-.66],tk:.6,draw(ctx,c){const p=new Path2D();p.ellipse(0,0,62,22,-.15,0,Math.PI*2);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.main;ctx.fill(p);ctx.fillStyle=F.shade(c.main,-.25);ctx.beginPath();ctx.ellipse(4,12,44,7,-.15,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(-6,-20,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#1F1B2E';ctx.lineWidth=2;ctx.stroke(p);}};}},
+    beret:{name:'貝雷帽',at:[-.12,-.66],tk:.6,draw(ctx,c){const p=new Path2D();p.ellipse(0,0,62,22,-.15,0,Math.PI*2);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.fillStyle=F.shade(c.main,-.25);ctx.beginPath();ctx.ellipse(4,12,44,7,-.15,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(-6,-20,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#1F1B2E';ctx.lineWidth=2;ctx.stroke(p);}};}},
     glasses:{name:'太陽眼鏡',at:[0,-.45],tk:1.2,draw(ctx,c){const p=new Path2D();p.rect(-36,-12,72,26);return{p,paint(){ctx.setLineDash([]);for(const x of[-18,18]){ctx.fillStyle=F.rgba(F.shade(c.accent,-.55),.92);ctx.beginPath();ctx.ellipse(x,0,15,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=c.main;ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(x-5,-4,4,2.5,-.5,0,Math.PI*2);ctx.fill();}
       ctx.strokeStyle=c.main;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-4,-2);ctx.quadraticCurveTo(0,-6,4,-2);ctx.stroke();}};}},
     longscarf:{name:'長圍巾',at:[0,.02],tk:.42,draw(ctx,c){const p=new Path2D();p.moveTo(-50,-22);p.quadraticCurveTo(0,-34,50,-22);p.lineTo(52,6);p.quadraticCurveTo(0,22,-52,6);p.closePath();p.moveTo(14,0);p.lineTo(44,0);p.lineTo(52,150);p.lineTo(20,152);p.closePath();p.moveTo(-6,4);p.lineTo(22,6);p.lineTo(4,120);p.lineTo(-22,116);p.closePath();
-      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.accent;ctx.fill(p);ctx.save();ctx.clip(p);ctx.fillStyle=F.rgba(c.sub,.9);for(let y=-30;y<160;y+=22)ctx.fillRect(-60,y,120,8);ctx.restore();ctx.strokeStyle='rgba(31,27,46,.6)';ctx.lineWidth=1.5;ctx.stroke(p);
+      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.save();ctx.clip(p);ctx.fillStyle=F.rgba(c.sub,.6);for(let y=-30;y<160;y+=22)ctx.fillRect(-60,y,120,8);ctx.restore();ctx.strokeStyle='rgba(31,27,46,.6)';ctx.lineWidth=1.5;ctx.stroke(p);
         ctx.strokeStyle=c.accent;ctx.lineWidth=2;for(let x=22;x<=50;x+=5){ctx.beginPath();ctx.moveTo(x,151);ctx.lineTo(x,164);ctx.stroke();}for(let x=-20;x<=2;x+=5){ctx.beginPath();ctx.moveTo(x,118);ctx.lineTo(x-1,130);ctx.stroke();}}};}},
     lei:{name:'花環',at:[0,.12],tk:.62,draw(ctx,c){const p=new Path2D();p.rect(-56,-34,112,100);return{p,paint(){ctx.setLineDash([]);for(let i=0;i<=18;i++){const a=Math.PI*(i/18),x=-Math.cos(a)*50,y=-28+Math.sin(a)*86;
       for(let k=0;k<5;k++){const b=k*Math.PI*2/5;ctx.fillStyle=[c.accent,c.sub,c.main][i%3];ctx.beginPath();ctx.ellipse(x+Math.cos(b)*5,y+Math.sin(b)*5,5,3.5,b,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#FFD23F';ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();}}};}}
+,
+    strawhat:{name:'草帽',at:[0,-.64],tk:.45,draw(ctx,c){const p=new Path2D();p.ellipse(0,14,104,18,0,0,Math.PI*2);p.rect(-40,-30,80,44);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.beginPath();ctx.ellipse(0,14,104,18,0,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.moveTo(-40,12);ctx.bezierCurveTo(-44,-36,44,-36,40,12);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.ellipse(0,14,104,18,0,0,Math.PI);ctx.fill();ctx.fillStyle=c.accent;ctx.fillRect(-41,0,82,9);ctx.strokeStyle='rgba(31,27,46,.45)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,14,104,18,0,0,Math.PI*2);ctx.stroke();}};}},
+    cap:{name:'棒球帽',at:[0,-.62],tk:.6,draw(ctx,c){const p=new Path2D();p.ellipse(0,0,46,34,0,Math.PI,0);p.ellipse(0,6,52,12,0,0,Math.PI*2);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.beginPath();ctx.ellipse(0,4,46,36,0,Math.PI,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle=c.sub;ctx.beginPath();ctx.ellipse(0,8,54,11,0,0,Math.PI);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1.5;for(const x of[-16,16]){ctx.beginPath();ctx.moveTo(0,-32);ctx.quadraticCurveTo(x*1.5,-10,x*1.6,4);ctx.stroke();}
+      ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,-31,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(0,-12,7,0,Math.PI*2);ctx.fill();}};}},
+    nonla:{name:'斗笠',from:'越南',note:'越南斗笠（nón lá）用棕櫚葉編成，可遮陽擋雨，也常和越南長衫一起出現。',at:[0,-.7],tk:.45,draw(ctx,c){const p=new Path2D();p.moveTo(0,-62);p.lineTo(106,14);p.lineTo(-106,14);p.closePath();return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);
+      ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=1.2;for(let k=1;k<6;k++){const y=-62+k*13,w=(y+62)/76*106;ctx.beginPath();ctx.moveTo(-w,y);ctx.quadraticCurveTo(0,y+4,w,y);ctx.stroke();}
+      ctx.strokeStyle=c.accent;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-30,14);ctx.quadraticCurveTo(0,70,30,14);ctx.stroke();ctx.strokeStyle='rgba(31,27,46,.45)';ctx.lineWidth=1.5;ctx.stroke(p);}};}},
+    beanie:{name:'毛線帽',at:[0,-.64],tk:.6,draw(ctx,c){const p=new Path2D();p.ellipse(0,0,46,40,0,Math.PI,0);p.rect(-46,-4,92,18);p.arc(0,-44,10,0,Math.PI*2);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.beginPath();ctx.ellipse(0,0,46,40,0,Math.PI,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle=c.sub;ctx.fillRect(-46,-4,92,18);ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=1.5;for(let x=-42;x<=42;x+=7){ctx.beginPath();ctx.moveTo(x,-3);ctx.lineTo(x,13);ctx.stroke();}
+      ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,-44,11,0,Math.PI*2);ctx.fill();}};}},
+    bandana:{name:'頭帶',at:[0,-.55],tk:.8,draw(ctx,c){const p=new Path2D();p.moveTo(-44,-8);p.quadraticCurveTo(0,-18,44,-8);p.lineTo(44,8);p.quadraticCurveTo(0,0,-44,8);p.closePath();p.moveTo(40,0);p.lineTo(64,18);p.lineTo(56,26);p.closePath();
+      return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fill(p);ctx.fillStyle=c.accent;for(const x of[-28,-8,12,32]){ctx.beginPath();ctx.arc(x,-4,2.5,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='rgba(31,27,46,.4)';ctx.lineWidth=1.2;ctx.stroke(p);}};}},
+    pearls:{name:'珍珠項鍊',at:[0,.06],tk:.75,draw(ctx,c){const p=new Path2D();p.rect(-48,-30,96,72);return{p,paint(){ctx.setLineDash([]);for(const[r0,n]of[[40,18],[50,22]])for(let i=0;i<=n;i++){const a=Math.PI*(i/n),x=-Math.cos(a)*r0*1.05,y=-24+Math.sin(a)*r0*1.15;
+      const g=ctx.createRadialGradient(x-1.5,y-1.5,.5,x,y,5);g.addColorStop(0,'#FFFFFF');g.addColorStop(.6,F.shade(c.sub,.6));g.addColorStop(1,F.shade(c.sub,.1));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fill();}}};}},
+    apron:{name:'圍裙',at:[0,.9],tk:.3,draw(ctx,c){const p=new Path2D();p.rect(-38,-130,76,70);p.rect(-72,-60,144,210);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;ctx.fillRect(-38,-130,76,72);ctx.fillRect(-72,-62,144,212);
+      ctx.fillStyle=c.sub;ctx.fillRect(-80,-66,160,12);ctx.fillRect(-46,40,40,34);ctx.fillRect(8,40,40,34);ctx.strokeStyle=c.accent;ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.strokeRect(-72,-62,144,212);ctx.strokeRect(-38,-130,76,70);ctx.setLineDash([]);
+      ctx.strokeStyle=c.sub;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-36,-128);ctx.lineTo(-56,-190);ctx.moveTo(36,-128);ctx.lineTo(56,-190);ctx.stroke();}};}},
+    hairbow:{name:'蝴蝶結',at:[.3,-.72],tk:1,draw(ctx,c){const p=new Path2D();p.moveTo(0,0);p.bezierCurveTo(-30,-26,-44,10,0,0);p.bezierCurveTo(30,-26,44,10,0,0);p.rect(-7,-7,14,14);return{p,paint(){ctx.setLineDash([]);ctx.fillStyle=c.fab;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-34,-30,-48,14,0,0);ctx.fill();ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(34,-30,48,14,0,0);ctx.fill();ctx.fillRect(-4,2,6,22);ctx.fillRect(2,2,6,18);ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();}};}}
 
   };
 
@@ -339,6 +441,8 @@
     contour(ctx,f,p,c.main);return p;}
 
   /* 依圖層與錨點畫出一件服裝或配件；回傳 hit test 用的路徑與矩陣 */
+  /* 配件也能選布：c.fab 是用配件顏色做成的布料圖樣（配件座標裡 100＝半肩寬） */
+  function propColors(ctx,L0){return Object.assign({},L0.colors,{fab:F.pattern(ctx,L0.fabric||'solid',L0.colors,L0.fabScale||1,0,100)});}
   /* 版型：修身（<1）／寬鬆（>1）只改變衣服的寬度，不改長度 */
   function fitFrame(f,k){const g=Object.create(f);g.P=(u,t)=>f.P(u*k,t);g.fitK=k;return g;}
   function drawLayer(ctx,L0,f,opt){
@@ -363,7 +467,7 @@
       contour(ctx,f,path,c.main);
       if(def.over)def.over(ctx,f,c,L0);ctx.setLineDash([]);ctx.restore();
       if(def.sleeve&&(!L0.sleeve||L0.sleeve.visible!==false)){for(const s of[-1,1])extra.push(drawSleeve(ctx,f,L0,def,s));}}
-    else{const r=def.draw(ctx,c,f);path=r.p;r.paint();ctx.setLineDash([]);}
+    else{const r=def.draw(ctx,propColors(ctx,L0),f);path=r.p;r.paint();ctx.setLineDash([]);}
     ctx.restore();
     if(opt.selected){ctx.save();ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);const s=Math.hypot(m.a,m.b);ctx.setLineDash([8/s,6/s]);for(const pp of[path,...extra]){ctx.strokeStyle='#1F1B2E';ctx.lineWidth=5/s;ctx.stroke(pp);ctx.strokeStyle='#D4F23A';ctx.lineWidth=2.5/s;ctx.stroke(pp);}ctx.restore();}
     return{path,extra,m};
@@ -401,7 +505,7 @@
   /* 縮圖：用固定錨點畫一件 */
   const thumbAn={LS:{x:31,y:14},RS:{x:57,y:14},LW:{x:35.5,y:26},RW:{x:52.5,y:26},LH:{x:33,y:36},RH:{x:55,y:36},below:16};
   function thumb(cv,L0){const ctx=cv.getContext('2d');cv.width=88;cv.height=88;ctx.clearRect(0,0,88,88);
-    if(L0.kind==='prop'){const def=PR[L0.type];ctx.save();ctx.translate(44,46);const k=def.tk||1.05;ctx.scale(k,k);const r=def.draw(ctx,L0.colors,{waistHalf:80,halfW:100});r.paint();ctx.restore();return;}
+    if(L0.kind==='prop'){const def=PR[L0.type];ctx.save();ctx.translate(44,46);const k=def.tk||1.05;ctx.scale(k,k);const r=def.draw(ctx,propColors(ctx,Object.assign({fabScale:.8},L0)),{waistHalf:80,halfW:100});r.paint();ctx.restore();return;}
     const def=G[L0.type],cat=def.cat;let an=thumbAn;
     if(cat==='top'){an={LS:{x:28,y:22},RS:{x:60,y:22},LW:{x:33,y:40},RW:{x:55,y:40},LH:{x:30,y:58},RH:{x:58,y:58},below:20};}
     const f=makeFrame(an);drawMannequin(ctx,f,{skin:'#E6E2EC'});
