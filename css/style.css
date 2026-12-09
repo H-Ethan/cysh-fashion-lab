@@ -1,0 +1,461 @@
+/* 穿越布料｜全球服裝設計實驗室
+   風格：明亮時尚工作室 × 全球布料實驗室
+   奶油白底、墨紫字；珊瑚、酸橙、青綠、紫羅蘭為彩色重點；色塊緩慢漂移、縫線飄動 */
+:root{
+  --bg:#FFF6EA;--ink:#1F1B2E;--ink2:#3A3550;--mute:#6E6880;--line:#1F1B2E;
+  --card:rgba(255,255,255,.93);--soft:#F4EEE4;
+  --lime:#D4F23A;--coral:#FF6B5B;--teal:#19C3B1;--violet:#7B5CFF;--sun:#FFC93C;--pink:#FF8FC7;
+  --r:18px;--sh:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--ink);font:16px/1.55 'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+html,body{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--lime);color:#000;padding:8px 12px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+em{font:italic 700 13px 'Playfair Display',serif;color:var(--mute);letter-spacing:.5px}
+
+/* 動態背景：漂移色塊、布料色票、飄動縫線 */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(circle at 1px 1px,rgba(31,27,46,.09) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.bgfx .b1{width:46vw;height:46vw;left:-12vw;top:-14vw;background:var(--coral)}
+.bgfx .b2{width:40vw;height:40vw;right:-10vw;top:8vh;background:var(--teal);animation-duration:26s;animation-delay:-6s}
+.bgfx .b3{width:38vw;height:38vw;left:24vw;bottom:-20vw;background:var(--sun);animation-duration:30s;animation-delay:-12s}
+.bgfx .b4{width:28vw;height:28vw;right:16vw;bottom:-8vw;background:var(--violet);opacity:.35;animation-duration:24s;animation-delay:-3s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}100%{transform:translate(-4vw,8vh) scale(.94)}}
+.bgfx span{position:absolute;width:70px;height:90px;border-radius:10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);animation:float 14s ease-in-out infinite;opacity:.85}
+.bgfx span::after{content:'';position:absolute;inset:6px;border:1.5px dashed rgba(31,27,46,.45);border-radius:6px}
+.bgfx .sw1{left:3vw;top:62vh;background:repeating-linear-gradient(90deg,var(--coral) 0 10px,#fff 10px 16px);--r0:-12deg}
+.bgfx .sw2{right:4vw;top:18vh;background:repeating-linear-gradient(45deg,var(--teal) 0 8px,var(--lime) 8px 16px);--r0:10deg;animation-delay:-4s}
+.bgfx .sw3{left:44vw;top:4vh;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,var(--pink) 0 4px,var(--sun) 4.5px) 0 0/14px 14px;--r0:0deg;animation-delay:-8s}
+.bgfx .sw4{right:28vw;bottom:6vh;background:linear-gradient(90deg,rgba(123,92,255,.6) 50%,transparent 50%) 0 0/16px 16px,linear-gradient(rgba(123,92,255,.6) 50%,var(--sun) 50%) 0 0/16px 16px;--r0:-6deg;animation-delay:-2s}
+.bgfx .sw5{left:18vw;bottom:14vh;width:58px;height:74px;background:repeating-linear-gradient(0deg,#3E5C8A 0 3px,#5476AA 3px 6px);--r0:14deg;animation-delay:-10s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r0))}50%{transform:translateY(-26px) rotate(calc(var(--r0) + 8deg))}}
+.thread{position:absolute;inset:0;width:100%;height:100%}
+.thread path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:10 9;opacity:.22;animation:sew 18s linear infinite}
+.thread path+path{stroke:var(--coral);opacity:.45;animation-duration:24s}
+@keyframes sew{to{stroke-dashoffset:-380}}
+
+/* 刊頭 */
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:16px clamp(14px,2.4vw,32px)}
+.brand{flex:1 1 360px}
+.tape{display:inline-block;background:var(--lime);color:var(--ink);border:2px solid var(--ink);font:700 12px 'IBM Plex Mono',monospace;padding:1px 10px;transform:rotate(-2deg);margin-bottom:4px}
+.mast h1{margin:0;font-size:clamp(28px,3.4vw,46px);font-weight:900;line-height:1.1;letter-spacing:.5px}
+.mast h1 span{font-size:.5em;font-weight:700;color:var(--ink2)}
+.slogan{margin:4px 0 0;font:italic 700 clamp(16px,1.6vw,20px) 'Playfair Display','Noto Sans TC',serif;color:#E0483A}
+.flowbar{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.flowbar a{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);background:#fff;text-decoration:none;font-weight:900;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.flowbar li:nth-child(1) a b{background:var(--coral)}.flowbar li:nth-child(2) a b{background:var(--sun)}.flowbar li:nth-child(3) a b{background:var(--teal)}.flowbar li:nth-child(4) a b{background:var(--violet);color:#fff}
+.flowbar a b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font:700 13px 'IBM Plex Mono',monospace}
+.flowbar a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+
+/* 版面 */
+.lab{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr) minmax(280px,340px);gap:20px;padding:8px clamp(14px,2.4vw,32px) 40px;align-items:start}
+@media (max-width:1180px){.lab{grid-template-columns:minmax(260px,310px) minmax(0,1fr)}.side{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}}
+@media (max-width:780px){.lab{grid-template-columns:minmax(0,1fr)}.stagecol{order:-1}}
+.tools,.side{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:16px;position:relative;box-shadow:var(--sh)}
+.panel::after{content:'';position:absolute;inset:6px;border:1.5px dashed rgba(31,27,46,.16);border-radius:13px;pointer-events:none}
+.panel h2{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:21px;font-weight:900}
+.panel h2 b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--lime);color:var(--ink);font:700 15px 'IBM Plex Mono',monospace}
+#secStyle h2 b{background:var(--coral)}#secColor h2 b{background:var(--sun)}#secFabric h2 b{background:var(--teal)}#secShare h2 b{background:var(--violet);color:#fff}
+.panel h2 em{margin-left:auto}
+.sub{margin:10px 0 8px;font-size:14px;color:var(--mute)}
+.hint{margin:10px 0 0;font-size:14px;color:var(--mute)}
+
+/* 按鈕 */
+.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-weight:800;transition:transform .12s,box-shadow .12s,background .2s;box-shadow:2px 2px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}.btn:active{transform:translate(1px,1px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.big{min-height:54px;font-size:18px;padding:10px 20px}
+.btn.lime{background:var(--lime)}
+.btn.ghost{background:var(--coral);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.cam{background:var(--teal);color:#05312C;min-width:9.5em}
+.btn.cam.on{background:var(--coral);color:#fff}
+#btnCalib{background:var(--sun)}
+
+/* 款式分類 */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--soft);border:2px solid var(--ink);border-radius:14px;padding:4px;margin-bottom:12px}
+.cat{min-height:42px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:900;font-size:14px;padding:4px 2px;line-height:1.2}
+.cat[aria-selected=true]{background:var(--ink);color:#fff}
+.cat:not([aria-selected=true]):hover{background:#fff}
+
+/* 色票 */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.slot{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800}
+.slot i{width:18px;height:18px;border-radius:5px;border:2px solid var(--ink);background:var(--c,#888)}
+.slot[aria-checked=true]{background:var(--ink);color:#fff}
+.slot[aria-checked=true] i{border-color:#fff}
+.pal{margin-bottom:10px}
+.pal h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between}
+.pal h3 small{color:var(--mute);font-weight:400}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sw button{aspect-ratio:1;min-height:44px;border-radius:12px;border:2px solid var(--ink);cursor:pointer;background:var(--c);position:relative;transition:transform .15s}
+.sw button:hover{transform:scale(1.08) rotate(-3deg)}
+.sw button.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.sw button.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:#fff;text-shadow:0 0 3px #000}
+.custom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-weight:800}
+.custom input{width:64px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+
+/* 布料與款式格 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:44px;border-radius:14px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:14px;font-weight:800;text-align:center;line-height:1.25;transition:transform .15s,box-shadow .15s}
+.tile canvas{width:100%;aspect-ratio:1;border-radius:10px;background:linear-gradient(160deg,#FFF3E2,#E9F7F4)}
+.tile small{font-size:11px;font-weight:700;color:#fff;background:var(--violet);border-radius:999px;padding:0 7px;margin-top:1px}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.tile.on{background:var(--lime)}
+.tile.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(.9);background:var(--lime)}}
+.range{display:grid;grid-template-columns:6em minmax(0,1fr) 3.4em;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:800}
+.range input{width:100%;accent-color:var(--violet);height:30px}
+.range output{font:700 13px 'IBM Plex Mono',monospace;text-align:right}
+
+/* 舞台 */
+.stagecol{display:flex;flex-direction:column;gap:10px;position:sticky;top:10px}
+@media (max-width:780px){.stagecol{position:static}}
+.stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.stagebar.second{justify-content:flex-start}
+.modes{display:flex;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px;gap:4px;box-shadow:2px 2px 0 var(--ink)}
+.mode{min-height:44px;padding:6px 18px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-weight:900;font-size:17px}
+.mode[aria-checked=true]{background:var(--ink);color:#fff}
+.cambox{display:flex;gap:8px;flex-wrap:wrap}
+.sel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800}
+.sel select,.field select{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;padding:0 10px;max-width:15em}
+.chk{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:800;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--violet)}
+.chk.pill{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 14px 0 10px;box-shadow:2px 2px 0 var(--ink)}
+.adv{position:relative}
+.adv summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;font-size:14px;color:var(--ink2);padding:0 6px;list-style:none}
+.adv summary::before{content:'⚙';margin-right:4px}
+.adv[open]>label{position:relative}
+.adv[open]{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:0 10px 6px}
+.status{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border-radius:12px;background:#fff;border:2px solid var(--ink);border-left-width:8px;font-weight:800}
+.status .ico{font:700 18px 'IBM Plex Mono',monospace;width:1.4em;text-align:center}
+.status.ok{border-left-color:var(--teal)}.status.ok .ico{color:var(--teal)}
+.status.wait{border-left-color:var(--sun)}.status.wait .ico{color:#D9A200;animation:pulse 1s ease-in-out infinite}
+.status.warn{border-left-color:var(--coral)}.status.warn .ico{color:var(--coral)}
+@keyframes pulse{50%{opacity:.3}}
+
+/* 校準提示：放在舞台外，小而清楚 */
+.calib{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:8px 10px;box-shadow:3px 3px 0 var(--coral)}
+.cmap{width:56px;height:78px}
+.cmap circle{fill:#C9C3D6;stroke:var(--ink);stroke-width:1}
+.cmap circle.done{fill:var(--teal)}
+.cmap circle.now{fill:var(--coral);animation:blink .8s ease-in-out infinite}
+@keyframes blink{50%{fill:var(--lime)}}
+.cstep{margin:0;font-size:clamp(16px,1.6vw,20px);font-weight:900;line-height:1.3}
+.cstep b{display:inline-block;background:var(--lime);color:var(--ink);border-radius:6px;padding:0 6px;margin-right:6px;font:700 .85em 'IBM Plex Mono',monospace}
+.cstep small{display:block;font-size:13px;font-weight:700;color:#CFC9DD}
+.ctip{margin:2px 0 0;font-size:12px;color:#A9A3BB}
+.cbtns{display:flex;flex-direction:column;gap:6px}
+.cbtns .btn{min-height:38px;padding:4px 12px;font-size:14px;box-shadow:none;color:var(--ink)}
+
+.stagewrap{--sh:clamp(420px,calc(100vh - 300px),76vh);position:relative;aspect-ratio:var(--arn,.75);max-height:var(--sh);width:100%;margin:0 auto;border-radius:22px;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);touch-action:none;
+  background:radial-gradient(ellipse 60% 6% at 50% 93%,rgba(31,27,46,.12),transparent 70%),radial-gradient(circle at 50% 40%,rgba(255,255,255,.85),transparent 60%),linear-gradient(135deg,#FFD9C7,#FFF3D6 45%,#CDEFEA);background-size:100% 100%,100% 100%,200% 200%;animation:studio 16s ease-in-out infinite alternate}
+@keyframes studio{to{background-position:0 0,0 0,100% 100%}}
+.stagewrap::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 120%,transparent 0 40%,rgba(255,255,255,.35) 46%,transparent 52%,rgba(255,255,255,.25) 58%,transparent 64%);animation:beam 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes beam{to{transform:rotate(6deg)}}
+@supports (aspect-ratio:3/4){.stagewrap{width:min(100%,calc(var(--sh) * var(--arn,.75)))}}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#stage.dragging{cursor:grabbing}#stage.calibrating{cursor:none}
+.ticket{position:absolute;right:-6px;bottom:18px;background:var(--coral);color:#fff;border:2px solid var(--ink);font:700 11px 'IBM Plex Mono',monospace;padding:2px 12px;transform:rotate(-3deg);pointer-events:none}
+.stagehint{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;pointer-events:none;animation:bob 2s ease-in-out infinite;transition:opacity .4s}
+.stagehint.gone{opacity:0}
+@keyframes bob{50%{transform:translateY(-4px)}}
+
+/* 快速調整列 */
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:6px;box-shadow:3px 3px 0 var(--ink)}
+.qname{flex:1 1 100%;font-weight:900;font-size:14px;padding:0 6px;color:var(--ink2)}
+.qname::before{content:'選取中：';color:var(--mute);font-weight:700}
+.quick.off .qname::before{content:''}
+.qb{flex:1 1 0;min-width:56px;min-height:52px;border-radius:12px;border:2px solid var(--ink);background:var(--soft);cursor:pointer;font-size:20px;font-weight:900;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.qb small{font-size:11px;font-weight:800}
+.qb:hover{background:var(--lime)}
+.qb.del:hover{background:var(--coral);color:#fff}
+.quick.off .qb{opacity:.35;pointer-events:none}
+.stagefoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.wall{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px;overflow:hidden}
+.wl{font:700 12px 'IBM Plex Mono',monospace;color:var(--violet);writing-mode:vertical-rl}
+.wtrack{display:flex;gap:8px;overflow-x:auto}
+.wtrack img{height:110px;border-radius:8px;border:2px solid var(--ink);flex:none}
+
+/* 議題卡 */
+.card{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:16px;min-height:200px;position:relative;box-shadow:6px 6px 0 var(--coral)}
+.card .q{font:700 12px 'IBM Plex Mono',monospace;color:var(--violet)}
+.card h3{margin:4px 0 8px;font-size:21px;line-height:1.3}
+.card p{margin:0 0 10px;font-size:15px}
+.card .act{display:block;background:var(--ink);color:var(--lime);border-radius:10px;padding:8px 10px;font-weight:800;font-size:15px}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#D5CFDF;border:1.5px solid var(--ink)}.dots i.on{background:var(--coral);width:22px;border-radius:5px}
+.issue .crow{margin-top:12px}
+.crow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+
+/* 圖層 */
+.layers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.layers li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px;border-radius:12px;border:2px solid var(--ink);background:#fff}
+.layers li.on{background:var(--lime)}
+.layers canvas{width:44px;height:44px;border-radius:8px;background:linear-gradient(160deg,#FFF3E2,#E9F7F4)}
+.layers .nm{background:none;border:0;text-align:left;cursor:pointer;font-weight:800;min-height:44px;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layers .nm small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.lybtns{display:flex;gap:2px}
+.lybtns button{width:32px;height:34px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-size:14px;padding:0}
+.lybtns button[aria-pressed=false]{opacity:.45}
+.empty{color:var(--mute);font-size:14px;padding:8px}
+.selctl{margin-top:12px;border-top:2px dashed rgba(31,27,46,.2);padding-top:10px}
+.selctl.off{opacity:.45;pointer-events:none}
+.selname{margin:0;font-weight:900}
+
+/* 作品欄位 */
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:14px;font-weight:800}
+.field input{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;padding:0 12px}
+.field input::placeholder{color:#9A93A8}
+.more{margin-bottom:10px}
+.more summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:800;color:#0E8F82}
+.chips{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px}
+.chips legend{font-size:14px;font-weight:800;margin-bottom:6px}
+.chips label{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-size:14px;background:#fff}
+.chips input{accent-color:var(--violet);width:18px;height:18px}
+.chips label:has(input:checked){background:var(--teal);color:#fff}
+#btnFinish{width:100%}
+
+/* 完成視窗 */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(31,27,46,.6);backdrop-filter:blur(4px)}
+.dlg{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:8px 8px 0 var(--coral)}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dhead h2{margin:0;font-size:24px}
+.dbody{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:780px){.dbody{grid-template-columns:minmax(0,1fr)}}
+.dbody img{width:100%;border-radius:12px;border:2px solid var(--ink)}
+.dside{display:flex;flex-direction:column;gap:10px}
+.consent{align-items:flex-start;font-weight:400;line-height:1.4}
+.qr{border:2px dashed var(--mute);border-radius:12px;padding:18px;text-align:center;color:var(--mute);font-weight:700}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 兩個視圖：虛擬人台設計／真人試穿 ===== */
+body.view-design .only-tryon,body.view-tryon .only-design{display:none!important}
+body.view-tryon .stagewrap{--sh:clamp(380px,calc(100vh - 260px),78vh)}
+body.view-tryon .quick{display:none}
+.privacy{margin:0 0 12px;background:#E9FBF8;border:2px solid var(--teal);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.tools .btn.cam{width:100%;margin-bottom:10px}
+.sel.wide{width:100%;margin-bottom:4px}.sel.wide select{flex:1;max-width:none}
+.qmode{border:0;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.qmode legend{font-weight:900;font-size:14px;margin-bottom:6px}
+.qmode label{display:grid;grid-template-columns:22px 1fr;column-gap:6px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer}
+.qmode label:has(input:checked){background:var(--lime)}
+.qmode input{width:18px;height:18px;accent-color:var(--violet);grid-row:span 2}
+.qmode small{grid-column:2;font-size:12px;color:var(--ink2)}
+.hud{font:700 12px 'IBM Plex Mono','Noto Sans TC',monospace;background:var(--ink);color:var(--lime);border-radius:999px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.intro{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--coral);z-index:2}
+.intro h3{margin:0 0 6px;font-size:24px}
+.intro p{margin:0 0 6px}
+.intro ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+.intro .crow{flex-wrap:wrap;justify-content:flex-start}
+@media (min-width:1000px){.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}.intro h3,.intro p,.intro ul{grid-column:1}.intro .crow{grid-column:2;grid-row:1 / span 3;flex-direction:column;align-items:stretch}}
+.chip2d{position:absolute;right:12px;top:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;pointer-events:none}
+body.view-tryon .chip2d::before{content:'AR 風格模擬穿搭・';}
+.parts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.parts>span{font-size:13px;font-weight:800;color:var(--mute);width:100%}
+.parts button{min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:800;cursor:pointer}
+.parts button[aria-checked=true]{background:var(--ink);color:#fff}
+.parts .chk{min-height:40px}
+.dlg.small{max-width:520px;margin:auto}
+.dlg.small h2{margin:0 0 8px}
+.crow.col{flex-direction:column;align-items:stretch}
+#shotDlg{max-width:min(560px,94vw)}
+
+/* ===================== 觸控與 iPad ===================== */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* iPad Safari：輸入框字小於 16px 會自動放大畫面 */
+input,select,textarea,.sel select,.field select,.field input{font-size:16px}
+.vsrc{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-2}
+#stage{-webkit-touch-callout:none}
+/* 觸控裝置沒有滑鼠移入：取消「按過後一直浮起來」的效果 */
+@media (hover:none){
+  .btn:hover,.tile:hover,.flowbar a:hover{transform:none}
+  .btn:hover{box-shadow:2px 2px 0 var(--ink)}.tile:hover{box-shadow:none}.flowbar a:hover{box-shadow:3px 3px 0 var(--ink)}
+  .sw button:hover{transform:none}.qb:hover{background:var(--soft)}.qb.del:hover{background:var(--soft);color:inherit}
+  .cat:not([aria-selected=true]):hover{background:transparent}
+  .btn:active,.tile:active,.qb:active,.cat:active,.sw button:active{transform:scale(.95)!important;transition:transform .06s}
+}
+/* 觸控目標放大到 48px 以上 */
+@media (pointer:coarse){
+  .btn{min-height:48px}.slot{min-height:48px}.cat{min-height:48px;font-size:15px}
+  .sw button{min-height:48px}.tile{min-height:48px}
+  .lybtns button{width:42px;height:42px;font-size:16px}
+  .layers li{grid-template-columns:48px minmax(0,1fr) auto}.layers canvas{width:48px;height:48px}
+  .range{grid-template-columns:5.5em minmax(0,1fr) 3.4em}
+  .range input{height:44px}
+  input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#DDD6E8;border:1.5px solid var(--ink)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--violet);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+  .chk input{width:26px;height:26px}.chips input{width:22px;height:22px}
+  .qb{min-height:58px;font-size:22px}.qb small{font-size:12px}
+  .parts button{min-height:46px}
+}
+
+/* ---------- 平板（iPad）以上：全螢幕 App 版面，整頁不捲動，左右欄各自捲動 ---------- */
+@media (min-width:744px){
+  html,body{height:100%}
+  body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  .mast{flex:none;padding:8px 16px;gap:8px 18px;flex-wrap:nowrap}
+  .brand{flex:0 1 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tape{display:none}
+  .mast h1{font-size:clamp(22px,2.4vw,30px);white-space:nowrap}
+  .slogan{display:none}
+  .flowbar{margin-left:auto;flex-wrap:nowrap}
+  .flowbar a{min-height:46px;padding:4px 12px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+  .flowbar li+li a::before{display:none}
+  #btnNext{min-height:48px;font-size:16px;padding:6px 14px;white-space:nowrap}
+  .lab{flex:1 1 auto;min-height:0;display:grid;gap:14px;padding:4px 14px calc(12px + env(safe-area-inset-bottom));align-items:stretch;
+    grid-template-columns:minmax(270px,300px) minmax(0,1fr) minmax(270px,300px);grid-template-rows:minmax(0,1fr);grid-template-areas:"tools stage side"}
+  .tools{grid-area:tools}.side{grid-area:side;display:flex}.stagecol{grid-area:stage}
+  .tools,.side{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 8px 16px 2px;gap:14px;scrollbar-width:thin}
+  .panel{padding:14px}
+  .stagecol{position:relative;top:auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+  .stagebar{flex:none;flex-wrap:nowrap;gap:8px}
+  .stagebar .sel select{max-width:11em}
+  #btnToTryon{min-height:52px;font-size:16px;padding:6px 14px;white-space:nowrap;margin-left:auto}
+  .status{flex:none;min-height:44px;padding:6px 12px;font-size:14px}
+  .status .txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .stagebox{flex:1 1 auto;min-height:0;display:flex;gap:10px;align-items:stretch}
+  .stagebox>.stagewrap{flex:1 1 auto;min-width:0;min-height:0;container-type:size;aspect-ratio:auto;max-height:none;width:auto;margin:0;border:0;box-shadow:none;background:none;animation:none;overflow:visible}
+  .stagebox>.stagewrap::before{display:none}
+  /* 舞台本體：在可用空間內維持比例置中 */
+  .stagewrap>#stage{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,calc(100cqh * var(--arn,.75)));height:auto;aspect-ratio:var(--arn,.75);
+    border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);
+    background:radial-gradient(ellipse 60% 6% at 50% 93%,rgba(31,27,46,.12),transparent 70%),radial-gradient(circle at 50% 40%,rgba(255,255,255,.85),transparent 60%),linear-gradient(135deg,#FFD9C7,#FFF3D6 45%,#CDEFEA)}
+  .stagewrap>.chip2d{right:auto;left:50%;transform:translateX(-50%);top:8px}
+  .stagewrap>.stagehint{left:50%;top:auto;bottom:10px;transform:translateX(-50%);white-space:nowrap}
+  .stagewrap>.ticket{display:none}
+  /* 快速調整列：直的一排放在舞台右側 */
+  .quick{flex:0 0 76px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:6px;padding:6px;overflow-y:auto}
+  .quick .qname{display:none}
+  .quick .qb{flex:0 0 auto;width:100%;min-width:0}
+  .stagefoot{flex:none;gap:8px}
+  .stagefoot .note{display:none}
+  .stagefoot.only-tryon .btn{flex:1}
+  .wall{flex:none}.wtrack img{height:80px}
+  .bgfx span{display:none}
+  /* 試穿頁：右欄收起，舞台變大；說明卡浮在舞台上 */
+  body.view-tryon .lab{grid-template-columns:minmax(270px,310px) minmax(0,1fr);grid-template-areas:"tools stage"}
+  body.view-tryon .side{display:none}
+  body.view-tryon .stagewrap{--sh:auto}
+  .intro{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92%);max-height:86%;overflow:auto}
+  .intro{display:block!important}
+  body.view-design .intro,.intro[hidden]{display:none!important}
+  .intro .crow{flex-direction:row;flex-wrap:wrap}
+  dialog .dlg{max-height:90dvh;overflow:auto}
+}
+/* 直向 iPad：舞台在左、工具與圖層在右側上下兩區 */
+@media (min-width:744px) and (orientation:portrait){
+  .lab{grid-template-columns:minmax(0,1fr) minmax(280px,300px);grid-template-rows:minmax(0,58fr) minmax(0,42fr);grid-template-areas:"stage tools" "stage side"}
+  .flowbar a{padding:4px 10px;font-size:14px}.flowbar a b{width:22px;height:22px}
+  .brand h1 span{display:none}
+  .stagebox{flex-direction:column}
+  .quick{flex:none;flex-direction:row;flex-wrap:nowrap;overflow:visible}
+  .quick .qb{flex:1 1 0;width:auto}
+  .stagebar{flex-wrap:wrap}
+  /* 直向試穿：舞台在上、設定在下 */
+  body.view-tryon .lab{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage" "tools"}
+  body.view-tryon .tools.only-tryon{display:grid!important;grid-template-columns:1fr 1fr;max-height:38dvh;align-items:start}
+}
+
+/* 觸控：圖層列表分兩行（名稱一行、按鈕一行），名稱不會被擠掉 */
+@media (pointer:coarse){
+  .layers li{grid-template-columns:48px minmax(0,1fr);row-gap:6px}
+  .layers .lybtns{grid-column:1 / -1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .layers .lybtns button{width:auto}
+  .layers{max-height:none}
+}
+@media (min-width:744px){
+  .stagebar .chk.pill,.stagebar .sel{white-space:nowrap}
+  .stagebar .chk.pill{padding:0 12px 0 8px}
+  /* 標籤貼齊舞台畫面（不是外框） */
+  .stagebox>.stagewrap{--ct:calc(50cqh - min(100cqh,100cqw / var(--arn,.75)) / 2)}
+  .stagewrap>.chip2d{top:calc(var(--ct) + 12px)}
+  .stagewrap>.stagehint{bottom:auto;top:calc(var(--ct) + 50px)}
+}
+@media (min-width:744px) and (orientation:portrait){
+  .stagebox>.stagewrap{--ct:0px}
+  .stagewrap>#stage{top:0;transform:translateX(-50%)}
+  .stagebox{justify-content:flex-start;container-type:size}
+  .stagebox>.stagewrap{flex:none;height:min(calc(100cqh - 86px),calc(100cqw / var(--arn,.75)))}
+}
+
+@media (min-width:744px) and (orientation:portrait){
+  body.view-design .stagecol>.stagebox{order:9}
+  body.view-design .stagecol>.stagefoot.only-design{order:5}
+  body.view-design .stagecol>.wall{order:10}
+}
+@media (min-width:744px){.stagewrap>.stagehint{animation:bobc 2s ease-in-out infinite}}
+@keyframes bobc{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-4px)}}
+.stagehint.gone{opacity:0!important;visibility:hidden}
+
+/* ===== 設計步驟分頁 ===== */
+.ttabs{display:none}
+.nextstep{width:100%;margin-top:12px;background:var(--ink);color:#fff}
+.flowbar a.cur{background:var(--lime)}
+@media (min-width:744px){
+  .ttabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:sticky;top:0;z-index:3;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px;box-shadow:3px 3px 0 var(--ink);flex:none}
+  .ttabs button{min-height:48px;border:0;border-radius:10px;background:transparent;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  .ttabs button b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);font:700 12px 'IBM Plex Mono',monospace}
+  .ttabs button[aria-selected=true]{background:var(--ink);color:#fff}
+  .ttabs button[aria-selected=true] b{border-color:#fff}
+  body[data-step=color] #secFabric,body[data-step=color] #secStyle,
+  body[data-step=fabric] #secColor,body[data-step=fabric] #secStyle,
+  body[data-step=style] #secColor,body[data-step=style] #secFabric{display:none}
+  .tools.only-design .panel{flex:none}
+  /* 色票、布料縮小一點，一頁看得完 */
+  .pal{margin-bottom:6px}.pal h3{font-size:14px;margin-bottom:2px}
+  .sw{gap:5px}.sw button{min-height:40px;border-radius:9px}
+  #fabrics.grid3{gap:6px}
+  #secFabric .tile canvas{aspect-ratio:4/3}
+}
+@media (min-width:744px) and (max-height:820px){
+  .mast{padding:4px 14px}.mast h1{font-size:22px}.flowbar a{min-height:40px}#btnNext{min-height:42px}
+  .panel{padding:10px 12px}.panel h2{font-size:18px;margin-bottom:8px}
+  .status{min-height:38px;padding:4px 10px}
+  #btnToTryon{min-height:46px}
+  .sw button{min-height:34px}
+  .hint{font-size:13px;margin-top:6px}
+}
+/* 圖層列表一律分兩行：名稱一行、按鈕一行（電腦與平板都不會把名稱擠掉） */
+.layers li{grid-template-columns:44px minmax(0,1fr);row-gap:6px}
+.layers .lybtns{grid-column:1 / -1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.layers .lybtns button{width:auto;height:38px}
+.layers{max-height:none}
+
+.ver{font:700 11px 'IBM Plex Mono',monospace;color:var(--mute);opacity:.7}
+/* ===== 窄視窗（手機、電腦半螢幕）：舞台黏在畫面上方，往下捲工具時人台一直看得到 ===== */
+@media (max-width:743px){
+  .lab{padding-top:0}
+  .stagecol{position:sticky;top:0;z-index:6;align-self:start;background:var(--bg);margin:0 -14px;padding:6px 14px 8px;box-shadow:0 8px 14px -10px rgba(31,27,46,.45);gap:6px}
+  .stagewrap{--sh:46vh;--sh:46svh;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
+  .stagebar{gap:6px}.stagebar .sel{font-size:13px}.stagebar .sel select{max-width:8.5em;min-height:40px}
+  .stagebar .chk.pill{min-height:40px;font-size:13px}
+  #btnToTryon{min-height:44px;font-size:15px;padding:4px 12px}
+  .status{min-height:34px;padding:4px 10px;font-size:13px}
+  .status .txt{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .quick{padding:4px;gap:4px;box-shadow:none}.quick .qname{display:none}
+  .qb{min-height:44px;min-width:0;font-size:17px}.qb small{font-size:10px}
+  .stagefoot.only-design{display:none}
+  .stagehint{font-size:12px;padding:4px 10px}
+  .ttabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px}
+  .ttabs button{min-height:46px;border:0;border-radius:10px;background:transparent;font-weight:900;font-size:15px}
+  .ttabs button b{margin-right:4px}
+  .ttabs button[aria-selected=true]{background:var(--ink);color:#fff}
+  body[data-step=color] #secFabric,body[data-step=color] #secStyle,
+  body[data-step=fabric] #secColor,body[data-step=fabric] #secStyle,
+  body[data-step=style] #secColor,body[data-step=style] #secFabric{display:none}
+}
+@media (max-width:743px){.stagehint{top:44px}}

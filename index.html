@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="穿越布料">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<title>穿越布料｜全球服裝設計實驗室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261209-5">
+</head>
+<body class="view-design" data-step="color">
+<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span><span class="sw4"></span><span class="sw5"></span><svg class="thread" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-20 620 C 200 480 380 760 620 560 S 1000 380 1240 520"/><path d="M-20 180 C 240 80 420 320 680 200 S 1040 40 1240 160"/></svg></div>
+<a class="skip" href="#stageWrap">跳到預覽舞台</a>
+
+<header class="mast">
+  <div class="brand">
+    <span class="tape" aria-hidden="true">LAB · 115</span>
+    <h1>穿越布料<span>｜全球服裝設計實驗室</span></h1><small class="ver" title="版本">v20261209-5</small>
+    <p class="slogan">把你的色彩觀點，穿上世界。</p>
+  </div>
+  <ol class="flowbar" aria-label="操作流程">
+    <li><a href="#secColor" data-go="design" data-step="color"><b>1</b>配色</a></li>
+    <li><a href="#secFabric" data-go="design" data-step="fabric"><b>2</b>選布</a></li>
+    <li><a href="#secStyle" data-go="design" data-step="style"><b>3</b>搭造型</a></li>
+    <li><a href="#stageWrap" data-go="tryon"><b>4</b>真人預覽</a></li>
+    <li><a href="#secShare" data-go="design"><b>5</b>分享</a></li>
+  </ol>
+  <button class="btn big ghost" id="btnNext" type="button">下一位參觀者</button>
+</header>
+
+<main class="lab">
+  <!-- 左：設計工具（虛擬人台模式） -->
+  <aside class="tools only-design" aria-label="設計工具">
+    <div class="ttabs" role="tablist" aria-label="設計步驟">
+      <button type="button" role="tab" data-step="color" aria-selected="true"><b>1</b>配色</button>
+      <button type="button" role="tab" data-step="fabric" aria-selected="false"><b>2</b>選布</button>
+      <button type="button" role="tab" data-step="style" aria-selected="false"><b>3</b>搭造型</button>
+    </div>
+    <section class="panel" id="secColor">
+      <h2><b>1</b>配色 <em>Palette</em></h2>
+      <div class="slots" role="radiogroup" aria-label="要上色的位置">
+        <button type="button" class="slot" role="radio" data-slot="main" aria-checked="true"><i></i>主色</button>
+        <button type="button" class="slot" role="radio" data-slot="sub" aria-checked="false"><i></i>輔色</button>
+        <button type="button" class="slot" role="radio" data-slot="accent" aria-checked="false"><i></i>點綴</button>
+      </div>
+      <div id="palettes"></div>
+      <label class="custom">自訂顏色 <input type="color" id="customColor" value="#d4f23a"></label>
+      <button class="btn nextstep" type="button" data-next="fabric">下一步：選布 →</button>
+      <p class="hint" id="colorHint">選好顏色後，新加入的衣服會用這組顏色；點選舞台上的衣服再點色票，就只改那一件。</p>
+    </section>
+
+    <section class="panel" id="secFabric">
+      <h2><b>2</b>選布 <em>Fabric</em></h2>
+      <div class="grid3" id="fabrics"></div>
+      <label class="range">紋理尺度 <input type="range" id="fabScale" min="0.5" max="2.5" step="0.1" value="1"><output id="fabScaleOut">1.0×</output></label>
+      <button class="btn nextstep" type="button" data-next="style">下一步：搭造型 →</button>
+    </section>
+
+    <section class="panel" id="secStyle">
+      <h2><b>3</b>搭造型 <em>Silhouette</em></h2>
+      <div class="cats" role="tablist" aria-label="款式分類">
+        <button type="button" role="tab" class="cat" data-cat="top" aria-selected="true">上半身</button>
+        <button type="button" role="tab" class="cat" data-cat="bottom" aria-selected="false">下半身</button>
+        <button type="button" role="tab" class="cat" data-cat="full" aria-selected="false">全身套裝</button>
+        <button type="button" role="tab" class="cat" data-cat="prop" aria-selected="false">配件道具</button>
+      </div>
+      <div class="grid3" id="garments" role="tabpanel"></div>
+      <p class="hint">點一下就穿上，可以疊好幾件；下半身會自動放在上衣下面。</p>
+      <button class="btn nextstep" type="button" data-next="tryon">完成設計／真人試穿 →</button>
+    </section>
+  </aside>
+
+  <!-- 左：真人試穿工具 -->
+  <aside class="tools only-tryon" aria-label="真人試穿設定">
+    <section class="panel">
+      <h2><b>4</b>真人預覽 <em>Try-on</em></h2>
+      <p class="privacy">🔒 鏡頭只用於即時試穿，影像在這台裝置處理，<strong>不會上傳、不錄影、不保存</strong>。</p>
+      <button class="btn big cam" id="btnCam" type="button">開啟真人鏡頭</button>
+      <label class="sel wide">鏡頭 <select id="camSelect" aria-label="選擇鏡頭" disabled><option>尚未開啟鏡頭</option></select></label>
+      <label class="chk"><input type="checkbox" id="mirror" checked> 鏡像（像照鏡子）</label>
+      <fieldset class="qmode"><legend>效能模式</legend>
+        <label><input type="radio" name="qmode" value="fast" checked> <b>流暢優先</b><small>Lite 模型・不做人物分割</small></label>
+        <label><input type="radio" name="qmode" value="quality"> <b>畫質優先</b><small>Full 模型＋人物分割（手可以擋在衣服前）</small></label>
+      </fieldset>
+    </section>
+    <section class="panel">
+      <h2>試穿微調 <em>Fit</em></h2>
+      <p class="hint">只影響試穿畫面，不會改到你的設計。</p>
+      <label class="range">整體大小 <input type="range" id="tSize" min="0.7" max="1.4" step="0.02" value="1"><output id="tSizeOut">100%</output></label>
+      <label class="range">上下位置 <input type="range" id="tY" min="-0.6" max="0.6" step="0.02" value="0"><output id="tYOut">0</output></label>
+      <label class="range">左右位置 <input type="range" id="tX" min="-0.6" max="0.6" step="0.02" value="0"><output id="tXOut">0</output></label>
+      <div class="crow"><button class="btn" id="tReset" type="button">微調歸零</button><button class="btn" id="btnRelock" type="button">重新定位</button></div>
+    </section>
+  </aside>
+
+  <!-- 中：舞台 -->
+  <section class="stagecol" aria-label="預覽舞台">
+    <div class="stagebar only-design">
+      <label class="sel">虛擬人台
+        <select id="bodySelect" aria-label="虛擬人台體型">
+          <option value="std">標準</option><option value="slim">纖細</option><option value="broad">寬肩</option><option value="photo">實拍人台照片（正面）</option>
+        </select>
+      </label>
+      <label class="chk pill"><input type="checkbox" id="showGuides" checked> 定位參考線</label>
+      <button class="btn big lime" id="btnToTryon" type="button">完成設計／真人試穿 →</button>
+    </div>
+    <div class="stagebar only-tryon">
+      <button class="btn" id="btnBack" type="button">← 返回虛擬人台</button>
+      <span class="hud" id="hud" aria-live="off">鏡頭未開啟</span>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"><span class="ico">●</span><span class="txt">虛擬人台設計中</span></div>
+    <div class="intro only-tryon" id="intro">
+        <h3>準備真人試穿</h3>
+        <p>按下「開始試穿」後，瀏覽器會詢問是否允許使用攝影機。</p>
+        <ul><li>鏡頭只用於即時試穿，影像在本機處理，<b>不會上傳</b>。</li><li>正面站好、離鏡頭約 2 公尺，讓肩膀到膝蓋都入鏡。</li><li>這是 <b>AR 風格即時預覽／模擬穿搭</b>，不是精準 3D 試衣。</li></ul>
+        <div class="crow"><button class="btn big lime" id="btnStart" type="button">開始試穿</button><button class="btn big" id="btnLater" type="button">稍後再說／返回虛擬人台</button></div>
+      </div>
+    <div class="stagebox">
+    <div class="stagewrap" id="stageWrap">
+      <canvas id="stage" aria-label="服裝設計預覽舞台，可拖曳選取的服裝圖層" tabindex="0"></canvas>
+      <video id="video" class="vsrc" playsinline muted autoplay></video>
+      <div class="stagehint only-design" id="stageHint">👈 從「搭造型」點一件衣服開始</div>
+      <div class="chip2d" id="chip2d">正面設計預覽（2D）</div>
+      <div class="ticket" aria-hidden="true">SIZE 1:1 · CYSH</div>
+    </div>
+    <div class="quick" id="quick" aria-label="選取圖層快速調整">
+      <span class="qname" id="qName">尚未選取</span>
+      <button class="qb" type="button" data-q="smaller" aria-label="縮小">－<small>縮小</small></button>
+      <button class="qb" type="button" data-q="bigger" aria-label="放大">＋<small>放大</small></button>
+      <button class="qb" type="button" data-q="rotl" aria-label="向左轉">⟲<small>左轉</small></button>
+      <button class="qb" type="button" data-q="rotr" aria-label="向右轉">⟳<small>右轉</small></button>
+      <button class="qb" type="button" data-q="front" aria-label="移到最上層">⇡<small>最上層</small></button>
+      <button class="qb" type="button" data-q="back" aria-label="移到最下層">⇣<small>最下層</small></button>
+      <button class="qb del" type="button" data-q="del" aria-label="刪除">✕<small>刪除</small></button>
+    </div>
+    </div>
+    <div class="stagefoot only-design">
+      <button class="btn" id="btnUndo" type="button">↶ 復原</button>
+      <button class="btn" id="btnRedo" type="button">↷ 重做</button>
+      <button class="btn" id="btnReset" type="button">清空重來</button>
+      <span class="note">拖曳衣服可移動；滾輪縮放，Shift＋滾輪旋轉；觸控可雙指縮放旋轉。</span>
+    </div>
+    <div class="stagefoot only-tryon">
+      <button class="btn big" id="btnShot" type="button" disabled>📸 存下試穿照片</button>
+      <button class="btn big lime" id="btnToShare" type="button">完成，去分享 →</button>
+    </div>
+    <div class="wall" id="wall" hidden><span class="wl">展示牆</span><div class="wtrack" id="wallTrack"></div></div>
+  </section>
+
+  <!-- 右：議題、圖層、作品 -->
+  <aside class="side" aria-label="議題任務與作品">
+    <section class="panel issue">
+      <h2>全球議題任務 <em>Issue</em></h2>
+      <div class="card" id="issueCard" aria-live="polite"></div>
+      <div class="crow"><button class="btn" id="issuePrev" type="button">上一張</button><span class="dots" id="issueDots"></span><button class="btn" id="issueNext" type="button">下一張</button></div>
+    </section>
+
+    <section class="panel">
+      <h2>圖層 <em>Layers</em></h2>
+      <ul class="layers" id="layers"></ul>
+      <div class="selctl" id="selCtl">
+        <p class="selname" id="selName">尚未選取圖層</p>
+        <div class="parts" id="parts" role="radiogroup" aria-label="要編輯的部件" hidden>
+          <span>編輯部件</span>
+          <button type="button" data-part="all" aria-checked="true">整件</button>
+          <button type="button" data-part="body" aria-checked="false">上身／衣身</button>
+          <button type="button" data-part="sleeve" aria-checked="false">袖子</button>
+          <label class="chk"><input type="checkbox" id="sleeveOn" checked> 顯示袖子</label>
+        </div>
+        <label class="range">縮放 <input type="range" id="lyScale" min="0.5" max="1.8" step="0.02" value="1"><output id="lyScaleOut">100%</output></label>
+        <label class="range">旋轉 <input type="range" id="lyRot" min="-45" max="45" step="1" value="0"><output id="lyRotOut">0°</output></label>
+        <label class="range">透明度 <input type="range" id="lyOpacity" min="0.2" max="1" step="0.05" value="1"><output id="lyOpacityOut">100%</output></label>
+        <button class="btn" id="lyCenter" type="button">回到預設位置</button>
+      </div>
+    </section>
+
+    <section class="panel only-design" id="secShare">
+      <h2><b>5</b>分享 <em>Card</em></h2>
+      <label class="field">作品名稱<input id="fTitle" maxlength="24" placeholder="例：潮汐上的城市"></label>
+      <label class="field">一句設計理念<input id="fIdea" maxlength="40" placeholder="例：把海港的藍穿成日常"></label>
+      <label class="field">布料選擇理由<input id="fFabricWhy" maxlength="40" placeholder="例：手織感讓人想到家鄉市場"></label>
+      <details class="more">
+        <summary>靈感來源／文化背景／設計選擇</summary>
+        <label class="field">靈感來源<input id="fSource" maxlength="30" placeholder="地方、季節或城市"></label>
+        <label class="field">文化背景<input id="fCulture" maxlength="40" placeholder="這個元素的意義與出處"></label>
+        <label class="field">設計選擇<input id="fChoice" maxlength="40" placeholder="你怎麼轉化它，而不是照搬？"></label>
+      </details>
+      <label class="field">布料來源推測
+        <select id="fOrigin"><option value="">— 請選擇 —</option><option>台灣在地生產</option><option>東南亞（越南、柬埔寨等）</option><option>南亞（孟加拉、印度等）</option><option>中國</option><option>不確定，想查查看</option></select>
+      </label>
+      <fieldset class="chips"><legend>永續設計想法</legend>
+        <label><input type="checkbox" value="修補" name="eco"> 修補</label>
+        <label><input type="checkbox" value="交換" name="eco"> 交換</label>
+        <label><input type="checkbox" value="再製" name="eco"> 再製</label>
+        <label><input type="checkbox" value="延長穿著" name="eco"> 延長穿著</label>
+        <label><input type="checkbox" value="天然或回收纖維" name="eco"> 天然／回收纖維</label>
+      </fieldset>
+      <button class="btn big lime" id="btnFinish" type="button">完成作品</button>
+    </section>
+  </aside>
+</main>
+
+<dialog id="doneDlg" aria-labelledby="doneTitle">
+  <div class="dlg">
+    <div class="dhead"><h2 id="doneTitle">作品卡</h2><button class="btn" id="dlgClose" type="button">關閉</button></div>
+    <div class="dbody">
+      <img id="cardImg" alt="作品卡預覽">
+      <div class="dside">
+        <button class="btn big lime" id="dlWithBg" type="button">下載作品卡（含虛擬人台）</button>
+        <button class="btn big" id="dlDesign" type="button">只下載服裝設計（不含人台）</button>
+        <button class="btn" id="btnPrint" type="button">列印作品卡</button>
+        <label class="chk consent"><input type="checkbox" id="wallConsent"> 我同意把「服裝設計圖（不含任何照片）」放上本機展示牆（不上傳網路，關閉頁面即清除）</label>
+        <button class="btn" id="btnWall" type="button" disabled>加入展示牆</button>
+        <div class="qr" aria-label="成果展 QR Code 佔位區">QR Code 佔位區<br><small>正式網址確定後替換 assets/qr.png</small></div>
+        <button class="btn" id="btnRedesign" type="button">返回設計修改</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="shotDlg" aria-labelledby="shotTitle">
+  <div class="dlg small">
+    <h2 id="shotTitle">存下試穿照片？</h2>
+    <p>「含真人畫面」的照片會包含你在鏡頭裡的影像，只會下載到這台裝置，網頁不會另外保存或上傳。</p>
+    <div class="crow col">
+      <button class="btn big lime" id="shotWithMe" type="button">我同意，存含真人畫面的照片</button>
+      <button class="btn big" id="shotDesign" type="button">只存服裝設計（虛擬人台）</button>
+      <button class="btn" id="shotCancel" type="button">取消</button>
+    </div>
+  </div>
+</dialog>
+<div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
+
+<script src="js/fabrics.js?v=20261209-5"></script>
+<script src="js/garments.js?v=20261209-5"></script>
+<script src="js/camera.js?v=20261209-5"></script>
+<script src="js/pose.js?v=20261209-5"></script>
+<script src="js/app.js?v=20261209-5"></script>
+</body>
+</html>
